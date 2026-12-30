@@ -23,7 +23,7 @@ Then ask me which file is the narration, whether I have its text, whether I have
 Before drawing, show me the table of scenes. Before the final video, show me the image sheet. Only make the whole video after I say yes.
 ```
 
-## What it costs
+## How much it costs
 
 The guide, the kit and Bloodshot are free. The video is produced on your computer, with no per-video charge. You need to already have a Claude Code or Codex subscription: the conversation uses up your plan's usage limit. Check the price on the official website. You record the narration or make it in another program. A paid video generator is optional, and the kit doesn't call any.
 
