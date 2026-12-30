@@ -1,11 +1,11 @@
-/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=c2a1fcb3aa774a77
+/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=0a682238ba41859f
 namespace bloodshot.ceu_azul
 
 /// c02: Quando essa luz entra no ar, ela esbarra em moléculas minúsculas.
 /// `t` são os segundos dentro da cena, que dura 4.27 s.
 fn cena_c02(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32) {
     fundo(mut v, mut stage, cor(23u8, 51u8, 110u8), cor(63u8, 134u8, 201u8))
-    peca(f, mut v, mut stage, 5, 4, "feixe colorido", t, Peca { x: -420.0, y: 215.0, w: 900.0, h: 90.0, entra: 0.05, de: 5u8, dx: 560.0, dy: 0.0, anda_de: 0.2, anda_ate: 3.4 })
-    peca(f, mut v, mut stage, 6, 5, "moleculas", t, Peca { x: 70.0, y: 20.0, w: 820.0, h: 455.5556, entra: 0.93, de: 0u8, flutua: 7.0 })
-    peca(f, mut v, mut stage, 7, 2, "sol", t, Peca { x: -60.0, y: -60.0, w: 230.0, h: 230.0, entra: 0.0, de: 6u8, flutua: 4.0 })
+    peca(f, mut v, mut stage, "c02/feixe colorido", t, Peca { x: -420.0, y: 215.0, w: 900.0, h: 90.0, entra: 0.05, de: 5u8, dx: 560.0, dy: 0.0, anda_de: 0.2, anda_ate: 3.4 })
+    peca(f, mut v, mut stage, "c02/moleculas", t, Peca { x: 70.0, y: 20.0, w: 820.0, h: 455.5556, entra: 0.93, de: 0u8, flutua: 7.0 })
+    peca(f, mut v, mut stage, "c02/sol", t, Peca { x: -60.0, y: -60.0, w: 230.0, h: 230.0, entra: 0.0, de: 6u8, flutua: 4.0 })
 }

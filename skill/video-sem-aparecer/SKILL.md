@@ -28,7 +28,8 @@ python3 $KIT/ferramentas/batidas.py palavras.json --audio narracao.wav --texto r
 Isso cria `batidas.json`, com uma cena por ideia da fala. Preencha em cada cena:
 
 - `fundo`: duas cores, de cima para baixo;
-- `texto`: título curto, opcional (a legenda já sai sozinha);
+- `texto`: título curto no alto, opcional (a legenda já sai sozinha);
+- `rotulos`: etiquetas com fundo escuro, opcionais: `{"texto": "gelo", "x": 640, "y": 90, "corpo": 22, "entra": "gelo"}`. O `x` é o centro. Texto só fica alinhado se estiver no mapa;
 - `objetos`: do fundo para a frente. O último da lista fica por cima.
 
 ```json
@@ -40,15 +41,15 @@ Isso cria `batidas.json`, com uma cena por ideia da fala. Preencha em cada cena:
 | Campo | O que é |
 |---|---|
 | `x`, `y`, `w` | lugar e largura, em pontos. A tela tem 960 x 540, em qualquer resolução |
-| `entra`, `sai` | segundos dentro da cena, ou a palavra da fala em que acontece |
+| `entra`, `sai` | segundos dentro da cena, ou a palavra da fala em que acontece. Palavra repetida: `"água#2"` é a segunda vez |
 | `de` | `cresce`, `esquerda`, `direita`, `cima`, `baixo`, `aparece` ou `pronto` (já está lá quando a cena abre) |
-| `anda` | quanto o objeto caminha e quando. `"linear": true` para velocidade constante |
+| `anda` | quanto o objeto caminha e quando. Sem `"linear": true`, ele sai rápido e chega devagar: quase todo o caminho acontece na primeira metade |
 | `gira`, `flutua`, `opaco` | graus por segundo, altura do balanço, transparência de 0 a 1 |
 
 Regras que evitam vídeo fraco:
 
 - Cada cena mostra o que a frase diz naquele instante. Se a imagem serviria para outra frase, troque.
-- De 3 a 6 objetos por cena. Um é o principal e ocupa pelo menos um quarto da tela.
+- De 3 a 6 coisas que a pessoa vê por cena. Uma é a principal e ocupa pelo menos um quarto da tela. Uma coisa pode ser feita de vários objetos (copo com frente e fundo, peixe com cauda).
 - Alguma coisa se mexe o tempo todo: um objeto andando, balançando ou entrando.
 - Chão, céu e mar usam `"de": "pronto"`. Objeto pousado no chão tem de encostar no chão.
 - Deixe livre a faixa de baixo, de y 460 a 510: é a legenda.
@@ -61,23 +62,31 @@ Um SVG por objeto, em `arte/`, com `viewBox`. Use só `path`, `circle`, `ellipse
 O Bloodshot não lê texto, degradê, filtro nem imagem dentro do SVG, e desenha os traços por cima dos preenchimentos do mesmo arquivo:
 se um preenchimento precisa cobrir um traço, separe em dois objetos. Volume se faz com duas ou três formas de tons próximos.
 
+**Limite do motor: 4.096 triângulos e 64 camadas por quadro.** Cada círculo gasta dezenas de triângulos. Desenho que se repete muito
+(moléculas, estrelas, neve) usa polígono de 8 lados no lugar de círculo, ou vai inteiro em um SVG só. Passou do limite, a forma some e
+o `montar.py` avisa.
+
 ## 4. Montar, olhar, conferir
 
 ```bash
 python3 $KIT/ferramentas/batidas.py --conferir batidas.json
-python3 $KIT/ferramentas/montar.py batidas.json --render saida/video.mp4
+python3 $KIT/ferramentas/montar.py batidas.json --fotos saida/folha.jpg     # segundos: repita quantas vezes precisar
 python3 $KIT/ferramentas/conferir.py batidas.json
-ffmpeg -y -i saida/video.mp4 -vf "fps=1/1.5,scale=640:-1,tile=4x4" -frames:v 1 saida/folha.jpg
+python3 $KIT/ferramentas/montar.py batidas.json --render saida/video.mp4    # só depois do sim
 ```
 
 1. `montar.py` tem de terminar em `CLEAN`.
-2. `conferir.py` gera cada imagem com e sem cada objeto. `SUMIU` é erro: conserte antes de mostrar.
-3. Abra a folha e olhe: objeto cortado, no ar, um em cima do outro, cena vazia.
-4. Mostre a folha à pessoa e pergunte o que ela mudaria. Repita até o sim.
+2. Abra a folha e olhe: objeto cortado, no ar, um em cima do outro, cena vazia, a imagem contando o contrário da fala.
+3. `conferir.py` gera cada imagem com e sem cada objeto. `SUMIU` é erro: conserte antes de mostrar. `OLHE` pede só uma olhada.
+4. Mostre a folha à pessoa e pergunte o que ela mudaria. Repita até o sim. Só então faça o vídeo inteiro.
+5. Veja o vídeo pronto e ouça o começo, o meio e o fim: voz sintética às vezes inventa palavra.
 
-Mudou lugar, tamanho ou tempo: mude o mapa. Quer um movimento que o mapa não faz: edite `cenas/cena_cXX.blood`.
-A cena editada não é mais sobrescrita (`--refazer cXX` volta ao gerado). Antes de escrever Blood, leia na pasta do Bloodshot
-`skills/bloodshot/SKILL.md` e `skills/bloodshot/references/graphics.md`: a linguagem é nova e você não a conhece de memória.
+Mudou lugar, tamanho ou tempo: mude o mapa. Quer um movimento que o mapa não faz: edite `cenas/cena_cXX.blood`, na sua pasta.
+O montador copia as cenas para dentro da pasta do Bloodshot e não mexe mais na que você editou (`--refazer cXX` volta ao gerado).
+Numa cena editada, mudança no mapa não chega sozinha: ajuste os números à mão. Mantenha a chave `"cXX/nome"` em cada `peca(...)`.
+Desenho feito à mão fica dentro de `if mostra(f, mut stage, "cXX/nome", ui.Rect.new(x, y, w, h)) { ... }`, com o mesmo nome no mapa;
+sem isso o `conferir.py` acusa `SUMIU`. Antes de escrever Blood, leia na pasta do Bloodshot `skills/bloodshot/SKILL.md` e
+`skills/bloodshot/references/graphics.md`: a linguagem é nova e você não a conhece de memória.
 
 ## 5. Se a pessoa for usar um gerador de vídeo pago
 
@@ -99,4 +108,5 @@ pago. Oriente a gerar uma cena só, olhar e depois decidir. O gerador pode mudar
 - Blood e Bloodshot são muito novos e mudam sem aviso. O instalador fixa a versão que foi testada.
 - O estúdio não tem botão nem linha do tempo. Tudo passa pela conversa.
 - No Windows, o Bloodshot ainda é experimental.
+- Para desenho 2D simples, a sua IA também faz sem o Bloodshot, em página web gravada como vídeo. No nosso teste os dois ficaram bons.
 - O desenho sai no estilo recorte de papel. Para traço de anime ou rosto realista, use ilustração pronta ou um gerador.

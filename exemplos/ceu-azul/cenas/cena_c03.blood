@@ -1,12 +1,12 @@
-/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=bd43315c8eb70b5a
+/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=6717ec8d2766df7c
 namespace bloodshot.ceu_azul
 
 /// c03: O vermelho quase passa direto. Já o azul bate e se espalha para todo lado.
 /// `t` são os segundos dentro da cena, que dura 4.24 s.
 fn cena_c03(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32) {
     fundo(mut v, mut stage, cor(20u8, 48u8, 107u8), cor(47u8, 111u8, 181u8))
-    peca(f, mut v, mut stage, 8, 6, "onda vermelha", t, Peca { x: -420.0, y: 110.0, w: 420.0, h: 84.0, entra: 0.2, de: 5u8, dx: 1300.0, dy: 0.0, anda_de: 0.2, anda_ate: 2.74, linear: true })
-    peca(f, mut v, mut stage, 9, 7, "onda azul", t, Peca { x: -60.0, y: 262.0, w: 300.0, h: 85.7143, entra: 2.02, sai: 2.74, de: 1u8, dx: 170.0, dy: 0.0, anda_de: 2.02, anda_ate: 2.74, linear: true })
-    peca(f, mut v, mut stage, 10, 8, "azul espalhado", t, Peca { x: 400.0, y: 110.0, w: 380.0, h: 380.0, entra: 2.74, de: 0u8, gira: 6.0 })
-    peca(f, mut v, mut stage, 11, 9, "molecula", t, Peca { x: 510.0, y: 220.0, w: 160.0, h: 160.0, entra: 0.0, de: 6u8, flutua: 4.0 })
+    peca(f, mut v, mut stage, "c03/onda vermelha", t, Peca { x: -420.0, y: 110.0, w: 420.0, h: 84.0, entra: 0.2, de: 5u8, dx: 1300.0, dy: 0.0, anda_de: 0.2, anda_ate: 2.74, linear: true })
+    peca(f, mut v, mut stage, "c03/onda azul", t, Peca { x: -60.0, y: 262.0, w: 300.0, h: 85.7143, entra: 2.02, sai: 2.74, de: 1u8, dx: 170.0, dy: 0.0, anda_de: 2.02, anda_ate: 2.74, linear: true })
+    peca(f, mut v, mut stage, "c03/azul espalhado", t, Peca { x: 400.0, y: 110.0, w: 380.0, h: 380.0, entra: 2.74, de: 0u8, gira: 6.0 })
+    peca(f, mut v, mut stage, "c03/molecula", t, Peca { x: 510.0, y: 220.0, w: 160.0, h: 160.0, entra: 0.0, de: 6u8, flutua: 4.0 })
 }

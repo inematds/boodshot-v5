@@ -1,12 +1,12 @@
-/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=2d291656932b95e1
+/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=ee50bce78d96008d
 namespace bloodshot.ceu_azul
 
 /// c05: E no fim da tarde, a luz atravessa muito mais ar.
 /// `t` são os segundos dentro da cena, que dura 2.56 s.
 fn cena_c05(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32) {
     fundo(mut v, mut stage, cor(36u8, 26u8, 77u8), cor(198u8, 90u8, 74u8))
-    peca(f, mut v, mut stage, 16, 14, "sol poente", t, Peca { x: 20.0, y: 150.0, w: 190.0, h: 190.0, entra: 0.0, de: 0u8, flutua: 4.0 })
-    peca(f, mut v, mut stage, 17, 15, "terra", t, Peca { x: 0.0, y: 220.0, w: 960.0, h: 320.0, entra: 0.0, de: 6u8 })
-    peca(f, mut v, mut stage, 18, 16, "caminho longo", t, Peca { x: 200.0, y: 320.0, w: 530.0, h: 45.4286, entra: 1.43, de: 1u8 })
-    peca(f, mut v, mut stage, 19, 13, "menina", t, Peca { x: 740.0, y: 311.0, w: 54.0, h: 86.4, entra: 0.3, de: 4u8 })
+    peca(f, mut v, mut stage, "c05/sol poente", t, Peca { x: 20.0, y: 150.0, w: 190.0, h: 190.0, entra: 0.0, de: 0u8, flutua: 4.0 })
+    peca(f, mut v, mut stage, "c05/terra", t, Peca { x: 0.0, y: 220.0, w: 960.0, h: 320.0, entra: 0.0, de: 6u8 })
+    peca(f, mut v, mut stage, "c05/caminho longo", t, Peca { x: 200.0, y: 320.0, w: 530.0, h: 45.4286, entra: 1.43, de: 1u8 })
+    peca(f, mut v, mut stage, "c05/menina", t, Peca { x: 740.0, y: 317.0, w: 54.0, h: 86.4, entra: 0.3, de: 4u8 })
 }

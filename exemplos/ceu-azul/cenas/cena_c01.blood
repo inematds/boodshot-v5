@@ -1,12 +1,12 @@
-/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=d4b486e9c591d6e4
+/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=7a9cabf756d3c8ad
 namespace bloodshot.ceu_azul
 
 /// c01: A luz do sol parece branca, mas ela carrega todas as cores juntas.
 /// `t` são os segundos dentro da cena, que dura 3.69 s.
 fn cena_c01(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32) {
     fundo(mut v, mut stage, cor(11u8, 18u8, 51u8), cor(37u8, 64u8, 125u8))
-    peca(f, mut v, mut stage, 1, 0, "feixe branco", t, Peca { x: 190.0, y: 232.0, w: 300.0, h: 36.0, entra: 0.0, de: 1u8 })
-    peca(f, mut v, mut stage, 2, 1, "leque de cores", t, Peca { x: 520.0, y: 140.0, w: 400.0, h: 250.0, entra: 2.0, de: 1u8 })
-    peca(f, mut v, mut stage, 3, 2, "sol", t, Peca { x: 40.0, y: 150.0, w: 220.0, h: 220.0, entra: 0.0, de: 0u8, flutua: 5.0 })
-    peca(f, mut v, mut stage, 4, 3, "prisma", t, Peca { x: 410.0, y: 150.0, w: 220.0, h: 198.0, entra: 0.66, de: 0u8 })
+    peca(f, mut v, mut stage, "c01/feixe branco", t, Peca { x: 190.0, y: 232.0, w: 300.0, h: 36.0, entra: 0.0, de: 1u8 })
+    peca(f, mut v, mut stage, "c01/leque de cores", t, Peca { x: 520.0, y: 140.0, w: 400.0, h: 250.0, entra: 2.0, de: 1u8 })
+    peca(f, mut v, mut stage, "c01/sol", t, Peca { x: 40.0, y: 150.0, w: 220.0, h: 220.0, entra: 0.0, de: 0u8, flutua: 5.0 })
+    peca(f, mut v, mut stage, "c01/prisma", t, Peca { x: 410.0, y: 150.0, w: 220.0, h: 198.0, entra: 0.66, de: 0u8 })
 }

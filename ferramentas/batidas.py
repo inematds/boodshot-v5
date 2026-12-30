@@ -118,21 +118,22 @@ def monta(ws, audio, nome, cauda=0.8):
     for i, c in enumerate(cs):
         fim = fim_total if i == len(cs) - 1 else round((c[-1][2] + cs[i + 1][0][1]) / 2, 3)
         cenas.append({"id": f"c{i+1:02d}", "ini": round(ini, 3), "fim": round(fim, 3),
-                      "fala": " ".join(w[0] for w in c), "fundo": ["#0b1d3a", "#1d4e89"], "deriva": 0,
-                      "texto": "", "objetos": [], "palavras": c})
+                      "fala": " ".join(w[0] for w in c), "fundo": ["#0b1d3a", "#1d4e89"],
+                      "texto": "", "rotulos": [], "objetos": [], "palavras": c})
         ini = fim
     return {"nome": nome, "narracao": str(audio or ""), "fps": 30, "legenda": True, "cenas": cenas}
 
 
 def tempo_de(cena, quando):
-    """Segundos DENTRO da cena. Aceita número ou "@palavra" (o instante em que ela é falada)."""
+    """Segundos DENTRO da cena. Aceita número, a palavra falada ou "palavra#2" (a segunda vez que ela é dita)."""
     if isinstance(quando, (int, float)):
         return float(quando)
     limpa = lambda s: re.sub(r"[^\w]", "", s.lower())
-    alvo = limpa(str(quando))
-    for w in cena.get("palavras", []):
-        if limpa(w[0]) == alvo:
-            return round(w[1] - cena["ini"], 3)
+    alvo, _, vez = str(quando).partition("#")
+    achadas = [w for w in cena.get("palavras", []) if limpa(w[0]) == limpa(alvo)]
+    i = int(vez) - 1 if vez.isdigit() else 0
+    if 0 <= i < len(achadas):
+        return round(max(0.0, achadas[i][1] - cena["ini"]), 3)
     pare(f'cena {cena["id"]}: a palavra "{quando}" não está na fala: {cena["fala"]}')
 
 

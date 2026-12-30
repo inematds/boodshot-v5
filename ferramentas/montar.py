@@ -2,13 +2,14 @@
 """Transforma o mapa de batidas em um filme do Bloodshot, com UM ARQUIVO POR CENA.
 
   montar.py batidas.json                 escreve o filme e confere se compila
+  montar.py batidas.json --fotos folha.jpg      folha de imagens, em segundos
   montar.py batidas.json --render video.mp4
   montar.py batidas.json --refazer c03   volta a cena c03 ao código gerado
 
 Os arquivos cena_XX.blood são seus: depois que você ou a sua IA editam um, o montador não mexe mais nele.
 Os desenhos são SVG comuns (sem degradê, sem texto, sem filtro).
 """
-import argparse, hashlib, json, re, shutil, subprocess
+import argparse, hashlib, json, re, shutil, subprocess, tempfile
 from pathlib import Path
 import batidas as B
 from comum import LARG, ALT, ler, nome_blood, no_motor, pare, pasta_motor
@@ -24,7 +25,10 @@ namespace bloodshot.{ns}
 /// Largura real de cada texto, medida uma vez com a fonte que vai para a tela.
 pub struct Medida {{ pub texto: str, pub corpo: f32, pub w: f32 }}
 
-pub struct Filme {{ pub arte: Vec<bloodshot.SvgDocument>, pub oculta: u64, pub medidas: Vec<Medida> }}
+/// Cada objeto do mapa: "cena/nome", o número dele (para esconder na conferência) e o desenho que usa.
+pub struct Item {{ pub chave: str, pub n: u64, pub arte: u64 }}
+
+pub struct Filme {{ pub arte: Vec<bloodshot.SvgDocument>, pub oculta: u64, pub medidas: Vec<Medida>, pub itens: Vec<Item> }}
 
 impl bloodshot.Painter for Filme {{
     fn draw(f: Filme, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {{
@@ -51,6 +55,7 @@ priv fn filme(oculta: u64) -> bloodshot.Scene<Filme> needs {{ bloodshot.TextHost
         rig: Filme {{
             arte: [{artes}], oculta
             medidas: [{medidas}]
+            itens: [{itens}]
         }}
         audio: [{audio}]
         cuts: [{cortes}]
@@ -119,8 +124,23 @@ fn fundo(mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, a: ui
     stage.layer_end(v)
 }}
 
-/// Desenha um objeto da cena, com etiqueta para o conferir.py. `n` é o número dele no filme inteiro.
-fn peca(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, n: u64, arte: u64, nome: str, t: f32, p: Peca) {{
+fn acha(f: Filme, chave: str) -> (u64, u64) {{
+    for i in f.itens {{ if i.chave == chave {{ return (i.n, i.arte) }} }}
+    (0, 0)
+}}
+
+/// Para desenho feito à mão dentro da cena: põe a etiqueta e diz se é para desenhar agora.
+///     if mostra(f, mut stage, "c01/onda", ui.Rect.new(x, y, w, h)) {{ ...desenhe... }}
+fn mostra(f: Filme, mut stage: bloodshot.Stage, chave: str, rect: ui.Rect) -> bool {{
+    let (n, _) = acha(f, chave)
+    stage.tag(chave, rect)
+    n == 0 || f.oculta != n
+}}
+
+/// Desenha um objeto do mapa. `chave` é "cena/nome": mudar a ordem do mapa não troca os desenhos.
+fn peca(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, chave: str, t: f32, p: Peca) {{
+    let (n, arte) = acha(f, chave)
+    if n == 0 {{ stage.record_dropped(1); return }}
     if t < p.entra || f.oculta == n {{ return }}
     let k: f32 = if p.de == 6u8 {{ 1.0 }} else {{ suave((t - p.entra) / 0.55) }}
     let some = if p.sai > 0.0 {{ 1.0 - ui.clamp01((t - p.sai) / 0.3) }} else {{ 1.0 }}
@@ -147,7 +167,7 @@ fn peca(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Sta
         rotate_deg: p.gira * (t - p.entra)
         opacity: k * some * p.opaco
     }})
-    stage.tag(nome, rect)
+    stage.tag(chave, rect)
     try {{ bloodshot.draw_svg(mut v, mut stage, f.arte[arte], bloodshot.SvgStyle {{ key: "obj$n", rect }})? }} catch {{ _ => stage.record_dropped(1) }}
     stage.layer_end(v)
 }}
@@ -202,21 +222,27 @@ def le_svg(p):
     return re.sub(r"\s+", " ", s.replace('"', "'")).strip(), vb[3] / vb[2]
 
 
+LIGA = set("a o as os um uma e ou de do da dos das em no na nos nas por para pra pelo pela com sem que se ao à às ele ela the of to in and el la los las y en con".split())
+
+
 def linhas_legenda(ws, maximo=44):
-    """Quebra a fala em linhas curtas, cada uma com o tempo em que é falada."""
+    """Quebra a fala em linhas curtas, com o tempo de cada uma, sem deixar "de", "e" ou "a" pendurado no fim."""
     out, atual = [], []
     for i, w in enumerate(ws):
         atual.append(w)
         prox = ws[i + 1][0] if i + 1 < len(ws) else ""
         largura = len(" ".join(x[0] for x in atual)) + len(prox) + 1
         if not prox or largura > maximo or re.search(r"[.!?]$", w[0]) or (re.search(r"[,;:]$", w[0]) and len(atual) > 3):
-            out.append([" ".join(x[0] for x in atual), atual[0][1], atual[-1][2]]); atual = []
+            sobra = []
+            while prox and len(atual) > 2 and re.sub(r"\W", "", atual[-1][0].lower()) in LIGA:
+                sobra.insert(0, atual.pop())
+            out.append([" ".join(x[0] for x in atual), atual[0][1], atual[-1][2]]); atual = sobra
     for a, b in zip(out, out[1:]):
         a[2] = b[1] if b[1] - a[2] < 0.6 else a[2] + 0.25
     return out
 
 
-def codigo_cena(c, num, arte_de, alturas):
+def codigo_cena(c, num, arte_de, alturas, itens):
     dur = c["fim"] - c["ini"]
     corpo = [f"    fundo(mut v, mut stage, {cor(c['fundo'][0])}, {cor(c['fundo'][1])})"]
     for o in c["objetos"]:
@@ -239,7 +265,12 @@ def codigo_cena(c, num, arte_de, alturas):
         for k in ("gira", "flutua", "opaco"):
             if k in o:
                 campos.append(f"{k}: {n(o[k])}")
-        corpo.append(f'    peca(f, mut v, mut stage, {num[0]}, {arte_de[o["svg"]]}, "{txt(o["nome"])}", t, Peca {{ {", ".join(campos)} }})')
+        itens.append(f'Item {{ chave: "{txt(c["id"] + "/" + o["nome"])}", n: {num[0]}, arte: {arte_de[o["svg"]]} }}')
+        corpo.append(f'    peca(f, mut v, mut stage, "{txt(c["id"] + "/" + o["nome"])}", t, Peca {{ {", ".join(campos)} }})')
+    for i, r in enumerate(c.get("rotulos", [])):
+        a = B.tempo_de(c, r.get("entra", 0)); b = B.tempo_de(c, r["sai"]) if r.get("sai") is not None else dur + 1
+        corpo.append(f'    linha(f, mut v, mut stage, "rot{i}", "{txt(r["texto"])}", {n(r["x"])}, {n(r["y"])}, {n(r.get("corpo", 22))}, '
+                     f'cor(255u8, 255u8, 255u8), 0.78, suave((t - {n(a)}) / 0.4) * ui.clamp01(({n(b)} - t) / 0.24))')
     if c.get("texto"):
         corpo.append(f'    linha(f, mut v, mut stage, "titulo", "{txt(c["texto"])}", 480.0, 34.0, 40.0, cor(255u8, 255u8, 255u8), 0.0, suave((t - 0.15) / 0.5))')
     return (f"\n/// {c['id']}: {txt(c['fala'])}\n/// `t` são os segundos dentro da cena, que dura {dur:.2f} s.\n"
@@ -260,15 +291,15 @@ def editada(p):
 
 
 def audio_pronto(origem, destino):
-    """WAV 48 kHz estéreo com ganho fixo até -16,5 LUFS, sem passar de -1,6 dBTP."""
+    """WAV 48 kHz estéreo perto de -16,5 LUFS; um limitador segura os picos em -2 dB."""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(origem), "-af", "loudnorm=print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
     try:
         m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
-        ganho = min(-16.5 - float(m["input_i"]), -1.6 - float(m["input_tp"]))
+        ganho = -16.5 - float(m["input_i"])
     except ValueError:
         pare(f"não consegui ler o áudio {origem}")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(origem), "-af", f"volume={ganho:.2f}dB", "-ar", "48000", "-ac", "2",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(origem), "-af", f"volume={ganho:.2f}dB,alimiter=limit=0.794:attack=2:release=60:level=disabled", "-ar", "48000", "-ac", "2",
                     "-c:a", "pcm_s16le", str(destino)], check=True)
 
 
@@ -293,9 +324,9 @@ def montar(mapa, refazer=()):
     (pasta / "arte.blood").write_text(f"namespace bloodshot.{nome}\n\n" + "\n\n".join(consts) + "\n", encoding="utf-8")
     (pasta / "palco.blood").write_text(PALCO.format(ns=nome), encoding="utf-8")
 
-    num, mantidas, esperados = [0], [], set()
+    num, mantidas, esperados, itens = [0], [], set(), []
     for c in d["cenas"]:
-        corpo = f"namespace bloodshot.{nome}\n" + codigo_cena(c, num, arte_de, alturas)
+        corpo = f"namespace bloodshot.{nome}\n" + codigo_cena(c, num, arte_de, alturas, itens)
         arq = f"cena_{c['id']}.blood"; esperados.add(arq)
         fonte = guardado / arq
         if editada(fonte) and c["id"] not in refazer:
@@ -317,6 +348,7 @@ def montar(mapa, refazer=()):
     if len(d["cenas"]) == 1:
         despacho = [despacho[1]]
     leg, medir = [], [(c['texto'], 40.0) for c in d['cenas'] if c.get('texto')]
+    medir += [(r['texto'], float(r.get('corpo', 22))) for c in d['cenas'] for r in c.get('rotulos', [])]
     if d.get("legenda", True):
         for i, (t, a, b) in enumerate(l for c in d["cenas"] for l in linhas_legenda(c["palavras"])):
             medir.append((t, 26.0))
@@ -331,14 +363,37 @@ def montar(mapa, refazer=()):
         ns=nome, titulo=txt(d["nome"]), despacho="\n".join(despacho), legendas="\n".join(leg), fps=int(d.get("fps", 30)),
         batidas="\n".join(f'        seq.seek({ns(c["ini"])}u64)\n        let _ = seq.beat("{c["id"]}")' for c in d["cenas"]),
         fim=ns(d["cenas"][-1]["fim"]), artes=", ".join(f"bloodshot.parse_svg(ARTE_{i})?" for i in range(len(svgs))),
-        medidas=", ".join(f'medida("{txt(t)}", {n(k)})' for t, k in dict.fromkeys(medir)), audio=audio, cortes=", ".join(f"{ns(c['ini'])}u64" for c in d["cenas"][1:]))
+        medidas=", ".join(f'medida("{txt(t)}", {n(k)})' for t, k in dict.fromkeys(medir)), itens=", ".join(itens), audio=audio, cortes=", ".join(f"{ns(c['ini'])}u64" for c in d["cenas"][1:]))
     (pasta / "main.blood").write_text(main_, encoding="utf-8")
     return d, nome, pasta, mantidas
+
+
+def fotos(d, nome, saida):
+    """Folha de imagens nos instantes que importam: 0,7 s depois de cada entrada e o fim de cada cena."""
+    fps = int(d.get("fps", 30)); qs = set()
+    for c in d["cenas"]:
+        dur = c["fim"] - c["ini"]
+        ts = {round(min(B.tempo_de(c, o.get("entra", 0)) + 0.7, dur - 0.1), 1) for o in c["objetos"]} | {dur - 0.1}
+        qs |= {int((c["ini"] + t) * fps) for t in ts}
+    lista = []
+    for q in sorted(qs):                          # fotos a menos de 0,4 s uma da outra não dizem nada de novo
+        if not lista or q - lista[-1] >= fps * 0.4:
+            lista.append(q)
+    with tempfile.TemporaryDirectory() as tmp:
+        no_motor([f"./target/{nome}", "--size", "960x540", "--scale", "1", "--stills", tmp, "--at", ",".join(f"f{q}" for q in lista)])
+        for i, q in enumerate(lista):
+            (Path(tmp) / f"f{q}.png").rename(Path(tmp) / f"s{i:03d}.png")
+        saida.parent.mkdir(parents=True, exist_ok=True)
+        col = 4 if len(lista) > 6 else 3
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/s%03d.png", "-vf", f"scale=640:-1,tile={col}x{-(-len(lista) // col)}",
+                        "-frames:v", "1", str(saida)], check=True)
+    print(f"Folha com {len(lista)} fotos: {saida}")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mapa"); ap.add_argument("--render", metavar="MP4"); ap.add_argument("--refazer", nargs="*", default=[])
+    ap.add_argument("--fotos", metavar="JPG", help="folha com uma foto logo depois de cada objeto entrar; leva segundos")
     a = ap.parse_args()
     d, nome, pasta, mantidas = montar(a.mapa, a.refazer)
     print(f"Filme {nome}: {len(d['cenas'])} cenas em {pasta}")
@@ -347,8 +402,13 @@ def main():
     cod, out, err = no_motor(["./scripts/bloodshot", "verify", nome])
     linhas = [l for l in (out + err).splitlines() if not l.startswith(("MESA", "TU:", "ok:")) and l.strip()]
     print("\n".join(linhas[-25:]))
+    if re.search(r"(dropped|gpu_cap)=[1-9]", out + err):
+        print("O motor deixou de desenhar formas. Ou a cena passou do limite (4.096 triângulos ou 64 camadas por quadro: simplifique\n"
+              "o desenho que mais se repete e troque círculos pequenos por polígonos), ou uma cena editada pede um objeto que saiu do mapa.")
     if cod or "CLEAN" not in out + err:
         raise SystemExit(1)
+    if a.fotos:
+        fotos(d, nome, Path(a.fotos).resolve())
     if a.render:
         saida = Path(a.render).resolve(); saida.parent.mkdir(parents=True, exist_ok=True)
         cod, out, err = no_motor([f"./target/{nome}", "--render", saida], timeout=3600)

@@ -42,6 +42,8 @@ class Batidas(unittest.TestCase):
     def test_objeto_entra_na_palavra(self):
         c = {"id": "c01", "ini": 10.0, "fala": "o azul bate", "palavras": [["o", 10, 10.2], ["azul", 10.5, 11], ["bate", 11, 12]]}
         self.assertEqual(B.tempo_de(c, "azul"), 0.5)
+        c["palavras"].append(["azul", 13, 14])
+        self.assertEqual(B.tempo_de(c, "azul#2"), 3.0)
         with self.assertRaises(SystemExit):
             B.tempo_de(c, "verde")
 
@@ -77,6 +79,13 @@ class Montar(unittest.TestCase):
         self.assertTrue(all(len(l[0]) <= 50 for l in ls))
         self.assertTrue(all(a[2] <= b[1] + 1e-6 for a, b in zip(ls, ls[1:])))
 
+    def test_legenda_nao_termina_em_palavra_pendurada(self):
+        ws = [[w, i, i + 1] for i, w in enumerate("elas dão as mãos e formam uma grade bonita e cheia de espaços vazios.".split())]
+        ls = M.linhas_legenda(ws, 40)
+        self.assertEqual(" ".join(l[0] for l in ls), " ".join(w[0] for w in ws))
+        for l in ls[:-1]:
+            self.assertNotIn(l[0].split()[-1], M.LIGA)
+
 
 class Conferir(unittest.TestCase):
     def test_mudou(self):
@@ -98,7 +107,7 @@ class Conferir(unittest.TestCase):
             (t / "batidas.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
             M.montar(t / "batidas.json")
             cena = t / "cenas/cena_c01.blood"
-            cena.write_text("\n".join(l for l in cena.read_text(encoding="utf-8").split("\n") if '"prisma"' not in l), encoding="utf-8")
+            cena.write_text("\n".join(l for l in cena.read_text(encoding="utf-8").split("\n") if '"c01/prisma"' not in l), encoding="utf-8")
             r = subprocess.run([sys.executable, FERR / "montar.py", t / "batidas.json"], capture_output=True, text=True)
             self.assertIn("Mantidas como você editou: c01", r.stdout)
             r = subprocess.run([sys.executable, FERR / "conferir.py", t / "batidas.json", "--saida", t / "r.json"], capture_output=True, text=True)

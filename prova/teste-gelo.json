@@ -1,0 +1,8 @@
+{
+ "data": "2026-12-30",
+ "maquina": "Linux arm64, chip NVIDIA GB10",
+ "pedido": "o mesmo pedido, a mesma narração de 23,8 s e o mesmo estilo para duas sessões novas do Claude Code; nenhuma conhecia o kit nem viu a outra",
+ "sem_bloodshot": {"tecnica": "página web com Canvas, gravada quadro a quadro", "minutos": 20, "renders_completos": 4, "erros_que_travaram": 0, "segundos_por_render": "27 a 41", "video": "gelo-sem-bloodshot.mp4"},
+ "com_bloodshot": {"tecnica": "este kit, com o Bloodshot 0.1", "minutos": 24, "renders_completos": 3, "erros_que_travaram": 3, "segundos_por_render": "cerca de 105", "video": "gelo-com-bloodshot.mp4"},
+ "limites": "um tema só, uma vez cada; os dois rodaram ao mesmo tempo na mesma máquina, então o tempo de render não serve para comparar; quem fez e quem olhou foram sessões de IA; depois do teste o kit foi corrigido em 14 pontos"
+}

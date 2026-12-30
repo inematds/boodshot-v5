@@ -13,7 +13,6 @@
     "#0b1233",
     "#25407d"
    ],
-   "deriva": 0,
    "texto": "",
    "objetos": [
     {
@@ -129,7 +128,6 @@
     "#17336e",
     "#3f86c9"
    ],
-   "deriva": 0,
    "texto": "",
    "objetos": [
     {
@@ -233,7 +231,6 @@
     "#14306b",
     "#2f6fb5"
    ],
-   "deriva": 0,
    "texto": "",
    "objetos": [
     {
@@ -374,7 +371,6 @@
     "#2f8fe0",
     "#a9dcff"
    ],
-   "deriva": 0,
    "texto": "",
    "objetos": [
     {
@@ -471,7 +467,6 @@
     "#241a4d",
     "#c65a4a"
    ],
-   "deriva": 0,
    "texto": "",
    "objetos": [
     {
@@ -505,7 +500,7 @@
      "nome": "menina",
      "svg": "arte/menina.svg",
      "x": 740,
-     "y": 311,
+     "y": 317,
      "w": 54,
      "entra": 0.3,
      "de": "baixo"
@@ -578,7 +573,6 @@
     "#3b1b56",
     "#ff8a4a"
    ],
-   "deriva": 0,
    "texto": "",
    "objetos": [
     {

@@ -1,14 +1,14 @@
-/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=0458b46392eb7622
+/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=7300c5265d846b39
 namespace bloodshot.ceu_azul
 
 /// c06: O azul se perde no caminho, e sobra o laranja.
 /// `t` são os segundos dentro da cena, que dura 5.09 s.
 fn cena_c06(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32) {
     fundo(mut v, mut stage, cor(59u8, 27u8, 86u8), cor(255u8, 138u8, 74u8))
-    peca(f, mut v, mut stage, 20, 14, "sol poente", t, Peca { x: 330.0, y: 130.0, w: 300.0, h: 300.0, entra: 0.0, de: 6u8, dx: 0.0, dy: 26.0, anda_de: 0.0, anda_ate: 5.0, linear: true })
-    peca(f, mut v, mut stage, 21, 17, "mar", t, Peca { x: 0.0, y: 345.0, w: 960.0, h: 200.0, entra: 0.0, de: 6u8 })
-    peca(f, mut v, mut stage, 22, 18, "azul perdido", t, Peca { x: 120.0, y: 70.0, w: 700.0, h: 200.0, entra: 0.23, sai: 2.41, de: 5u8, dx: -60.0, dy: -30.0, anda_de: 0.0, anda_ate: 2.4 })
-    peca(f, mut v, mut stage, 23, 10, "nuvem", t, Peca { x: 90.0, y: 70.0, w: 200.0, h: 93.3333, entra: 2.41, de: 1u8, opaco: 0.55 })
-    peca(f, mut v, mut stage, 24, 19, "silhueta", t, Peca { x: 0.0, y: 385.0, w: 960.0, h: 160.0, entra: 0.0, de: 6u8 })
-    peca(f, mut v, mut stage, 25, 13, "menina", t, Peca { x: 196.0, y: 352.0, w: 58.0, h: 92.8, entra: 0.0, de: 6u8 })
+    peca(f, mut v, mut stage, "c06/sol poente", t, Peca { x: 330.0, y: 130.0, w: 300.0, h: 300.0, entra: 0.0, de: 6u8, dx: 0.0, dy: 26.0, anda_de: 0.0, anda_ate: 5.0, linear: true })
+    peca(f, mut v, mut stage, "c06/mar", t, Peca { x: 0.0, y: 345.0, w: 960.0, h: 200.0, entra: 0.0, de: 6u8 })
+    peca(f, mut v, mut stage, "c06/azul perdido", t, Peca { x: 120.0, y: 70.0, w: 700.0, h: 200.0, entra: 0.23, sai: 2.41, de: 5u8, dx: -60.0, dy: -30.0, anda_de: 0.0, anda_ate: 2.4 })
+    peca(f, mut v, mut stage, "c06/nuvem", t, Peca { x: 90.0, y: 70.0, w: 200.0, h: 93.3333, entra: 2.41, de: 1u8, opaco: 0.55 })
+    peca(f, mut v, mut stage, "c06/silhueta", t, Peca { x: 0.0, y: 385.0, w: 960.0, h: 160.0, entra: 0.0, de: 6u8 })
+    peca(f, mut v, mut stage, "c06/menina", t, Peca { x: 196.0, y: 352.0, w: 58.0, h: 92.8, entra: 0.0, de: 6u8 })
 }

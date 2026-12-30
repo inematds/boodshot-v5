@@ -15,7 +15,7 @@ from comum import LARG, ALT, ler, nome_blood, no_motor
 
 W, H = 960, 540
 MUDA = 14            # diferença de cor (0 a 255) que conta como ponto mudado
-MINIMO = 0.01        # abaixo de 1% da área do objeto: sumiu
+MINIMO = 60          # menos de 60 pontos mudados, numa imagem de 960x540: sumiu
 FRACO = 0.04         # abaixo de 4%: aparece pouco, olhe (desenho ralo, como setas, fica perto de 6%)
 
 
@@ -93,19 +93,18 @@ def main():
             tags = dict(fila.map(etiquetas, todos))
             sem = list(fila.map(lambda i: imagens(i["n"], i["quadros"]), itens))
         for i, s in zip(itens, sem):
-            melhor = (0.0, 0.0, False)
+            pontos, tinta, na_tela, achou = 0, 0.0, 0.0, False
             for q in i["quadros"]:
-                r = tags[q].get(i["objeto"])
+                r = tags[q].get(i["cena"] + "/" + i["objeto"])
                 if not r or r["w"] * r["h"] <= 0:
                     continue
                 vw = max(0, min(LARG, r["x"] + r["w"]) - max(0, r["x"])); vh = max(0, min(ALT, r["y"] + r["h"]) - max(0, r["y"]))
-                na_tela = vw * vh / (r["w"] * r["h"])
-                area = max(vw * vh, 1)
-                melhor = max(melhor, (mudou(base[q], s[q]) / area, na_tela, True))
-            tinta, na_tela, achou = melhor
+                m = mudou(base[q], s[q])
+                pontos, tinta, achou = max(pontos, m), max(tinta, m / max(vw * vh, 1)), True
+                na_tela = max(na_tela, vw * vh / (r["w"] * r["h"]))
             i["tinta"], i["na_tela"] = round(tinta, 3), round(na_tela, 2)
             i["situacao"] = ("SUMIU: não está no código da cena" if not achou else
-                             "SUMIU: está no código, mas não muda a imagem" if tinta < MINIMO else
+                             "SUMIU: está no código, mas não muda a imagem" if pontos < MINIMO else
                              "OLHE: aparece pouco" if tinta < FRACO else
                              "OLHE: boa parte fora da tela" if na_tela < 0.5 else "ok")
     for i in itens:
