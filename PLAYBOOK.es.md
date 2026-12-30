@@ -72,7 +72,7 @@ Si todavía no tienes los subtítulos con tiempos, el kit estima los tiempos a p
 ## Paso 6. Verificar un cambio (⚙️)
 
 ```bash
-python3 $KIT/ferramentas/comparar.py antes.mp4 depois.mp4 --nomes "Antes" "Depois" --saida saida/lado.mp4
+python3 $KIT/ferramentas/comparar.py antes.mp4 depois.mp4 --nomes "Antes" "Después" --saida saida/lado.mp4
 ```
 
 Verifica: `saida/lado.mp4`, `saida/lado.jpg` y la tabla con duración, tiempo sin movimiento y cortes.

@@ -1,4 +1,4 @@
-# Playbook: from an empty folder to a video narrated in code
+# Playbook: from an empty folder to a narrated video built with code
 
 **What you will build:** a pipeline that takes a narration and returns an animated video, with one scene for each idea in the speech and a check that flags missing objects.
 
@@ -40,7 +40,7 @@ Check: the last line is `OK (skipped=1)`. The skipped test needs Bloodshot.
 ferramentas/instalar.sh
 ```
 
-Check: `CLEAN` appears, followed by `Pronto`. If you have already installed the [Bloodshot na Prática](https://github.com/inematds/boodshot) kit, skip this step: the folder is the same.
+Check: `CLEAN` appears, followed by `Pronto`. If you have already installed the [Bloodshot in Practice](https://github.com/inematds/boodshot) kit, skip this step: the folder is the same.
 
 ## Step 3. Make the example video (⚙️)
 
@@ -72,7 +72,7 @@ If you don't have timed captions yet, the kit estimates the timing from the audi
 ## Step 6. Check a change (⚙️)
 
 ```bash
-python3 $KIT/ferramentas/comparar.py antes.mp4 depois.mp4 --nomes "Antes" "Depois" --saida saida/lado.mp4
+python3 $KIT/ferramentas/comparar.py antes.mp4 depois.mp4 --nomes "Before" "After" --saida saida/lado.mp4
 ```
 
 Check: `saida/lado.mp4`, `saida/lado.jpg` and the table with duration, idle time and cuts.

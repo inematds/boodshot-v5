@@ -590,7 +590,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <a class="ir" href="#parte-1">Hacerlo ahora, en la pregunta 1</a></article>
 <article class="passo">
 <header><span class="n">4</span><h3>El kit busca lo que desapareció</h3></header>
-<div class="quem"><span class="tag prog">El programa</span><p>Genera cada imagen con y sin cada objeto. Si nada cambia, avisa que el objeto desapareció.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Genera cada imagen con y sin cada objeto. Si nada cambia, avisa con “SUMIU” (desapareció).</p></div>
 <p class="porque"><span>Por qué</span> La IA puede decir que dibujó algo y que el objeto no aparezca.</p>
 <a class="ir" href="#parte-2">Hacerlo ahora, en la pregunta 2</a></article>
 <article class="passo">
@@ -662,14 +662,14 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="ops" data-grupo role="group" aria-label="Situación del prisma"><button type="button" data-ver="a">Todo bien</button><button type="button" data-ver="b">La IA olvidó el prisma</button><button type="button" data-ver="c">La nube quedó detrás del cerro</button></div>
 <div aria-live="polite">
 <div class="cx" data-caso="a"><h5><code>prisma … ok</code></h5><p><img alt="Escena con el prisma entre el rayo blanco y los colores" loading="lazy" src="../assets/cena-cores.jpg" width="900" height="506" style="width:100%;height:auto;border-radius:10px"></p></div>
-<div class="cx" data-caso="b"><h5><code>prisma … DESAPARECIÓ: no está en el código de la escena</code></h5><p><img alt="La misma escena sin el prisma: el rayo blanco se vuelve colores en el aire" loading="lazy" src="../assets/cena-sem-prisma.jpg" width="900" height="506" style="width:100%;height:auto;border-radius:10px"></p></div>
-<div class="cx" data-caso="c"><h5><code>nube … DESAPARECIÓ: está en el código, pero no cambia la imagen</code></h5><p>La IA escribió la nube, y el archivo está bien. Pero el cerro lo tapa todo. Leyendo el código, nadie lo descubriría.</p></div>
+<div class="cx" data-caso="b"><h5><code>prisma … SUMIU: não está no código da cena</code> (desapareció: no está en el código de la escena)</h5><p><img alt="La misma escena sin el prisma: el rayo blanco se vuelve colores en el aire" loading="lazy" src="../assets/cena-sem-prisma.jpg" width="900" height="506" style="width:100%;height:auto;border-radius:10px"></p></div>
+<div class="cx" data-caso="c"><h5><code>nuvem … SUMIU: está no código, mas não muda a imagem</code></h5><p>En español: la nube desapareció. Está en el código, pero no cambia la imagen. La IA escribió la nube, y el archivo está bien. Pero el cerro lo tapa todo. Leyendo el código, nadie lo descubriría.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Pide la revisión antes de aprobar</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“Haz la revisión y dime si desapareció algún objeto.”</p></div><div><h5>Aparece</h5><p><code>RESULTADO: todos los objetos aparecen</code></p></div><div><h5>Si sale mal</h5><p>¿Apareció <code>DESAPARECIÓ</code>? La línea dice la escena y el objeto. Pide que arregle solo ese.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Haz la revisión y dime si desapareció algún objeto.”</p></div><div><h5>Aparece</h5><p><code>RESULTADO: todos os objetos aparecem</code> (todos los objetos aparecen)</p></div><div><h5>Si sale mal</h5><p>¿Apareció <code>SUMIU</code> (desapareció)? La línea dice la escena y el objeto. Pide que arregle solo ese.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>La revisión dijo “todos los objetos aparecen”. ¿Davi ya puede publicar?</p>
@@ -677,7 +677,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
 <details><summary>¿Cómo sabemos que la revisión funciona?</summary><p>Pusimos a propósito tres defectos en el ejemplo: una línea borrada, una nube tapada y una niña fuera de la pantalla. Encontró los tres y no señaló ningún otro. Esa prueba viene en el kit.</p></details>
-<details><summary>¿Qué quiere decir “MIRA”?</summary><p>El objeto aparece, pero poco: se ve muy tenue, como la nieve, o está casi todo fuera de la pantalla. Puede ser a propósito. Por eso el kit pide que le eches un vistazo en vez de marcar un error.</p></details>
+<details><summary>¿Qué quiere decir “OLHE” (mira)?</summary><p>El objeto aparece, pero poco: se ve muy tenue, como la nieve, o está casi todo fuera de la pantalla. Puede ser a propósito. Por eso el kit pide que le eches un vistazo en vez de marcar un error.</p></details>
 </div>
 <p class="analogia"><b>Como en el día a día:</b> pasar lista en una excursión. El guía no pregunta “¿están todos?”. Llama un nombre a la vez.</p>
 <p class="guarde"><span>Recuerda esto</span> “Está en el código” no es lo mismo que “está en la pantalla”.</p>
@@ -690,7 +690,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h3 class="p-tit" id="p3h">¿El video queda mejor con Bloodshot?</h3>
 <p class="resposta">En nuestra prueba, <b>no quedó más bonito</b>. Dimos la misma voz y la misma instrucción a dos sesiones nuevas de IA, una con Bloodshot y otra sin él. Los dos videos quedaron bien. La ventaja de Bloodshot con el kit fue el orden y la revisión.</p>
 </div><figure><img alt="Balanza con un rollo de película en cada plato" height="600" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
-<figure class="largo"><video controls playsinline preload="metadata" poster="assets/gelo-lado-a-lado.jpg" src="../assets/gelo-lado-a-lado.mp4" style="width:100%;border-radius:14px" aria-label="Los dos videos sobre por qué el hielo flota, lado a lado: sin Bloodshot a la izquierda y con Bloodshot a la derecha"></video></figure>
+<figure class="largo"><video controls playsinline preload="metadata" poster="../assets/gelo-lado-a-lado.jpg" src="../assets/gelo-lado-a-lado.mp4" style="width:100%;border-radius:14px" aria-label="Los dos videos sobre por qué el hielo flota, lado a lado: sin Bloodshot a la izquierda y con Bloodshot a la derecha"></video></figure>
 <div class="lab">
 <h4>Elige una forma y mira lo que pasó en la prueba</h4>
 <div class="ops" data-grupo role="group" aria-label="Forma de hacerlo"><button type="button" data-ver="a">Sin Bloodshot</button><button type="button" data-ver="b">Con Bloodshot y el kit</button></div>
@@ -945,7 +945,7 @@ Antes de dibujar, muéstrame la tabla de las escenas. Antes del video final, mu�
 
 <section class="fecho"><div class="wrap">
 <h2>¿Qué habrías publicado ya si no tuvieras que aparecer?</h2>
-<p>La guía y el kit Vídeo Sem Aparecer están gratis en inema.club, directo en internet.</p>
+<p>La guía y el kit Video Sin Aparecer están gratis en inema.club, directo en internet.</p>
 <div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
 <p class="tresv"><a href="https://github.com/inematds/boodshot-v5/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Crear desde cero (playbook)</a> · <a href="https://github.com/inematds/boodshot-v5" target="_blank" rel="noopener">El kit en GitHub</a></p>
 </div></section>

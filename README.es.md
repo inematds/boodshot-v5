@@ -75,17 +75,17 @@ Requisitos previos en Linux: `git`, `curl`, `unzip`, `ffmpeg`, Python 3.10 o má
 
 ```bash
 git clone https://github.com/inematds/boodshot-v5 && cd boodshot-v5 && export KIT=$PWD
-python3 -m unittest discover -s testes      # testes do kit, sem o Bloodshot
-ferramentas/instalar.sh                     # cerca de 2,5 GB em ~/.local/share/filme-3d-em-codigo
+python3 -m unittest discover -s testes      # pruebas del kit, sin Bloodshot
+ferramentas/instalar.sh                     # unos 2,5 GB en ~/.local/share/filme-3d-em-codigo
 
-# o exemplo completo
+# el ejemplo completo
 cd exemplos/ceu-azul
 python3 $KIT/ferramentas/montar.py batidas.json --fotos saida/folha.jpg
 python3 $KIT/ferramentas/conferir.py batidas.json
 python3 $KIT/ferramentas/montar.py batidas.json --render saida/ceu-azul.mp4
 ```
 
-Para usar la skill en Claude Code: `mkdir -p ~/.claude/skills && cp -r "$KIT/skill/video-sem-aparecer" ~/.claude/skills/`. La carpeta de Bloodshot es la misma del kit [Bloodshot na Prática](https://github.com/inematds/boodshot): quien ya instaló uno no necesita instalar de nuevo. Para desinstalar, borra la carpeta del instalador.
+Para usar la skill en Claude Code: `mkdir -p ~/.claude/skills && cp -r "$KIT/skill/video-sem-aparecer" ~/.claude/skills/`. La carpeta de Bloodshot es la misma del kit [Bloodshot en la Práctica](https://github.com/inematds/boodshot): quien ya instaló uno no necesita instalar de nuevo. Para desinstalar, borra la carpeta del instalador.
 
 Los subtítulos con tiempos pueden venir de tu editor (`.srt`), de YouTube (`.vtt`) o de Whisper con tiempos por palabra (`.json`, el más preciso). Sin subtítulos, bastan el audio y el texto: `batidas.py --audio narracao.wav --texto roteiro.txt` estima los tiempos a partir de las pausas. Medido en dos narraciones: error mediano de 0,2 s por palabra y máximo de 2,4 s.
 
