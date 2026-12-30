@@ -11,8 +11,8 @@ A pasta do kit é a que contém `ferramentas/`. Guarde o caminho: `export KIT=/c
 ## 1. O que você precisa receber
 
 1. **A narração**, em áudio. O Bloodshot não fala: a voz é gravada pela pessoa ou feita em outro programa.
-2. **O roteiro** em `.txt`, se houver. Ele corrige o que a transcrição ouvir errado.
-3. **A legenda com tempo**: `.srt`, `.vtt` ou o `.json` do Whisper com tempo por palavra. O `.json` é melhor, porque o objeto entra na palavra exata.
+2. **O roteiro** em `.txt`: o texto do que foi falado. Se a pessoa só tem o áudio, há dois jeitos: ela escreve ou dita o texto; ou, com o sim dela, você instala um transcritor local e gratuito (`python3 -m venv voz && voz/bin/pip install openai-whisper`, baixa alguns GB) e roda `voz/bin/whisper narracao.wav --language pt --model small --word_timestamps True --output_format json`. O `narracao.json` que sai já serve de legenda com tempo por palavra.
+3. **A legenda com tempo**, se houver: `.srt` ou `.vtt` (tempo por trecho; o kit divide entre as palavras) ou `.json` do Whisper com tempo por palavra (o mais preciso). Sem legenda, o kit estima os tempos pelas pausas da voz. Só instale um transcritor local se a pessoa quiser e disser sim.
 4. **O estilo**: três palavras e duas ou três cores. Não copie personagem, logotipo nem o traço de um canal conhecido.
 
 Motor: se `ferramentas/montar.py` disser que não achou o Bloodshot, peça o sim e rode `ferramentas/instalar.sh` (Linux, cerca de 2,5 GB).
@@ -21,9 +21,16 @@ No Mac com chip Apple, siga a instalação oficial a partir do código e aponte 
 ## 2. Mapa de batidas
 
 ```bash
-mkdir meu-video && cd meu-video && mkdir arte
-python3 $KIT/ferramentas/batidas.py palavras.json --audio narracao.wav --texto roteiro.txt --nome meu-video
+mkdir -p meu-video/arte && cp narracao.wav meu-video/     # copie também roteiro.txt e a legenda, os que existirem
+cd meu-video
+# escolha UMA das quatro linhas:
+python3 $KIT/ferramentas/batidas.py --audio narracao.wav --texto roteiro.txt --nome meu-video                    # sem legenda
+python3 $KIT/ferramentas/batidas.py legenda.srt --audio narracao.wav --texto roteiro.txt --nome meu-video        # com legenda e texto
+python3 $KIT/ferramentas/batidas.py legenda.srt --audio narracao.wav --nome meu-video                            # com legenda, sem texto
+python3 $KIT/ferramentas/batidas.py narracao.json --audio narracao.wav --nome meu-video                         # transcrito pelo Whisper
 ```
+
+Sem legenda, avise a pessoa de que os tempos são uma estimativa e confira na folha de imagens se cada objeto entra na hora certa.
 
 Isso cria `batidas.json`, com uma cena por ideia da fala. Preencha em cada cena:
 

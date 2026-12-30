@@ -174,7 +174,7 @@ fn peca(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Sta
 
 /// Uma linha de texto centralizada em `cx`, com fundo opcional.
 fn linha(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, key: str, texto: str, cx: f32, y: f32, corpo: f32, tinta: ui.Color, caixa: f32, alfa: f32) {{
-    if alfa <= 0.001 {{ return }}
+    if alfa <= 0.001 || {mudo} {{ return }}
     let st = bloodshot.TypeStyle.new(corpo, ui.FACE_SEMIBOLD, tinta)
     let w = st.width(texto)
     for m in f.medidas {{ if m.corpo == corpo && m.texto == texto {{ w = m.w }} }}
@@ -322,7 +322,7 @@ def montar(mapa, refazer=()):
         corpo, alturas[s] = le_svg(base / s)
         consts.append(f'/// {s}\nconst ARTE_{arte_de[s]}: str = "{txt(corpo)}"')
     (pasta / "arte.blood").write_text(f"namespace bloodshot.{nome}\n\n" + "\n\n".join(consts) + "\n", encoding="utf-8")
-    (pasta / "palco.blood").write_text(PALCO.format(ns=nome), encoding="utf-8")
+    (pasta / "palco.blood").write_text(PALCO.format(ns=nome, mudo="true" if d.get("sem_texto") else "false"), encoding="utf-8")
 
     num, mantidas, esperados, itens = [0], [], set(), []
     for c in d["cenas"]:

@@ -3,12 +3,14 @@
 
   batidas.py narracao.srt --audio narracao.wav --nome ceu-azul --saida batidas.json
   batidas.py palavras.json --audio narracao.wav --texto roteiro.txt      usa as SUAS palavras com os tempos da voz
+  batidas.py --audio narracao.wav --texto roteiro.txt      sem legenda: estima os tempos pelas pausas da voz
   batidas.py --conferir batidas.json
 
-A legenda pode ser .srt, .vtt ou o .json do Whisper com tempo por palavra (o melhor).
+A legenda pode ser .srt, .vtt ou o .json do Whisper com tempo por palavra (o melhor). No .srt e no .vtt o tempo vem por
+trecho, e o kit divide entre as palavras.
 Cada cena cobre uma ideia da fala. Depois a sua IA preenche "objetos" em cada cena.
 """
-import argparse, difflib, json, re
+import argparse, difflib, json, re, subprocess
 from pathlib import Path
 from comum import LARG, ALT, duracao, ler, pare
 
@@ -74,6 +76,62 @@ def com_roteiro(ws, texto):
             out += [[w, t, t] for w in certo[b0:b1]]
         else:
             print("AVISO: a voz diz, mas o roteiro não tem: " + " ".join(w[0] for w in ws[a0:a1]))
+    return out
+
+
+def pelas_pausas(audio, texto):
+    """Sem legenda: reparte o tempo de voz pelas letras e encosta o fim de cada frase na pausa mais perto."""
+    v = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(audio), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    pico = re.search(r"max_volume: (-?[\d.]+)", v)
+    corte = float(pico[1]) - 35 if pico else -38.0       # gravação baixa também tem pausa: o corte acompanha o volume
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(audio), "-af", f"silencedetect=noise={corte:.1f}dB:d=0.12", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    fim = duracao(audio)
+    ini_s = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r)]
+    fim_s = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    pausas = [(max(0.0, a), b) for a, b in zip(ini_s, fim_s + [fim])]
+    comeca = pausas[0][1] if pausas and pausas[0][0] < 0.05 else 0.0
+    acaba = pausas[-1][0] if pausas and pausas[-1][1] > fim - 0.05 else fim
+    if acaba - comeca < 0.5 * fim:                       # não deu para separar voz de silêncio
+        comeca, acaba, pausas = 0.0, fim, []
+    meio = [p for p in pausas if p[0] > comeca and p[1] < acaba]
+    partes = [p for p in re.split(r"(?<=[.!?…])\s+", " ".join(texto.split())) if p]
+    peso = lambda p: sum(1.0 if c.isalpha() else 2.0 if c in ",;:" else 0.4 for c in p)
+    voz = lambda x, y: (y - x) - sum(max(0.0, min(y, q[1]) - max(x, q[0])) for q in meio)
+    ritmo = voz(comeca, acaba) / sum(peso(p) for p in partes)
+    # Escolhe de uma vez as pausas que separam as frases: cada frase perto da duração esperada, e pausa longa vale mais.
+    caminhos = {-1: (0.0, [])}
+    for i, p in enumerate(partes[:-1]):
+        novos = {}
+        for j, (custo, usadas) in caminhos.items():
+            de = comeca if j < 0 else meio[j][1]
+            for k in range(j + 1, len(meio)):
+                espera = max(peso(p) * ritmo, 0.3)
+                c = custo + (voz(de, meio[k][0]) - espera) ** 2 / espera - 1.2 * min(meio[k][1] - meio[k][0], 0.8)
+                if k not in novos or c < novos[k][0]:
+                    novos[k] = (c, usadas + [k])
+        if not novos:                               # fala emendada: reparte só pelo tamanho das frases
+            print("AVISO: a voz tem menos pausas que o texto tem frases; os tempos saem menos precisos.")
+            return divide(" ".join(partes), comeca, acaba)
+        caminhos = novos
+    ultimo = peso(partes[-1]) * ritmo
+    def fecho(item):
+        k, (custo, _) = item
+        return custo + (voz(meio[k][1] if k >= 0 else comeca, acaba) - ultimo) ** 2 / ultimo
+    escolhidas = min(caminhos.items(), key=fecho)[1][1]
+    out, t = [], comeca
+    for p, k in zip(partes, escolhidas + [None]):
+        a, b = (acaba, acaba) if k is None else meio[k]
+        dentro = [q for q in meio if t < q[0] and q[1] < a]
+        ps = divide(p, 0.0, voz(t, a))              # tempo só de voz; depois devolve as pausas de dentro da frase
+        def real(x):
+            y = t + x
+            for q in dentro:
+                if q[0] <= y - 1e-6:
+                    y += q[1] - q[0]
+            return round(y, 3)
+        out += [[w, real(x + 1e-4), real(y)] for w, x, y in ps]
+        t = b
     return out
 
 
@@ -183,13 +241,17 @@ def main():
         ruins = conferir(d, Path(a.conferir).resolve().parent)
         print("\n".join("- " + r for r in ruins) or f"MAPA OK: {len(d['cenas'])} cenas, {d['cenas'][-1]['fim']:.1f} s")
         raise SystemExit(1 if ruins else 0)
-    if not a.legenda:
-        ap.error("passe a legenda da narração ou --conferir")
+    if not a.legenda and not (a.audio and a.texto):
+        ap.error("passe a legenda da narração, ou --audio com --texto, ou --conferir")
     if Path(a.saida).exists():
         pare(f"{a.saida} já existe; apague ou use outro --saida para não perder o que foi preenchido")
-    ws = palavras(a.legenda)
-    if a.texto:
-        ws = com_roteiro(ws, Path(a.texto).read_text(encoding="utf-8"))
+    if a.legenda:
+        ws = palavras(a.legenda)
+        if a.texto:
+            ws = com_roteiro(ws, Path(a.texto).read_text(encoding="utf-8"))
+    else:
+        ws = pelas_pausas(a.audio, Path(a.texto).read_text(encoding="utf-8"))
+        print("AVISO: tempos estimados pelas pausas da voz. Confira na folha de imagens se cada objeto entra na hora certa.")
     d = monta(ws, a.audio, a.nome)
     Path(a.saida).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     for c in d["cenas"]:

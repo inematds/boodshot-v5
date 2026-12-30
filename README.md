@@ -19,7 +19,7 @@ Abra o Claude Code ou o Codex numa pasta com a sua narração e cole:
 ```text
 Quero fazer um vídeo animado, sem aparecer, a partir da minha narração. Use o kit https://github.com/inematds/boodshot-v5.
 Primeiro leia o README e a skill em skill/video-sem-aparecer/SKILL.md e me explique, em linguagem simples, o que o kit faz e o que ele não promete. Não instale nada antes do meu sim.
-Depois me pergunte qual é o arquivo da narração, se tenho o roteiro escrito e que estilo eu quero, uma pergunta por vez.
+Depois me pergunte qual é o arquivo da narração, se tenho o texto dela, se tenho legenda com tempo e que estilo eu quero, uma pergunta por vez.
 Antes de desenhar, me mostre a tabela das cenas. Antes do vídeo final, me mostre a folha de imagens. Só faça o vídeo inteiro depois do meu sim.
 ```
 
@@ -65,6 +65,7 @@ Conferido nas páginas de cada projeto em 30/12/2026. Os números são dos autor
 | [Blood Browser](https://github.com/context-dot-dev/blood-browser) | navegador sem tela, de 26 MB, para a IA ler páginas e tirar fotos delas | testado aqui em uma página; 3,8 vezes mais rápido que o Chromium ao ler 933 páginas leves, segundo os autores; em site pesado a vantagem cai |
 | [Retina](https://github.com/BenGFly/retina) | gera imagem 3D realista na placa de vídeo | o próprio autor avisa que não substitui o motor do Blender; pede placa com ray tracing |
 | [llama.blood](https://github.com/Heman10x-NGU/llama.blood) | roda modelos de IA no seu computador, com vários agentes dividindo o mesmo texto | Mac com chip Apple ou placa NVIDIA em Linux e Windows comuns; não testamos |
+| Geradores de vídeo pagos (Higgsfield, Kling e outros) | dão acabamento de cinema ou de anime a uma cena pronta; não são feitos em Blood | cobram crédito por tentativa; não testamos com este kit |
 
 ---
 
@@ -86,7 +87,9 @@ python3 $KIT/ferramentas/montar.py batidas.json --render saida/ceu-azul.mp4
 
 Para usar a skill no Claude Code: `mkdir -p ~/.claude/skills && cp -r "$KIT/skill/video-sem-aparecer" ~/.claude/skills/`. A pasta do Bloodshot é a mesma do kit [Bloodshot na Prática](https://github.com/inematds/boodshot): quem já instalou um não instala de novo. Para desinstalar, apague a pasta do instalador.
 
-A legenda com tempo pode vir do seu editor (`.srt`), do YouTube (`.vtt`) ou do Whisper com tempo por palavra (`.json`).
+A legenda com tempo pode vir do seu editor (`.srt`), do YouTube (`.vtt`) ou do Whisper com tempo por palavra (`.json`, o mais preciso). Sem legenda, bastam o áudio e o texto: `batidas.py --audio narracao.wav --texto roteiro.txt` estima os tempos pelas pausas. Medido em duas narrações: erro mediano de 0,2 s por palavra e máximo de 2,4 s.
+
+O `ffmpeg` lê e grava áudio e vídeo. O conda baixa o compilador e as bibliotecas do Bloodshot sem mexer no seu sistema.
 
 ## O processo, do início ao fim
 

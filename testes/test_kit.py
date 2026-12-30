@@ -39,6 +39,31 @@ class Batidas(unittest.TestCase):
         ws = [["essa", 0, 1], ["luz", 1, 2], ["entrou", 2, 3]]
         self.assertEqual(B.com_roteiro(ws, "essa luz entra"), [["essa", 0, 1], ["luz", 1, 2], ["entra", 2, 3]])
 
+    def test_sem_legenda_os_tempos_ficam_perto(self):
+        texto = (EX / "roteiro.txt").read_text(encoding="utf-8")
+        real = B.com_roteiro(B.palavras(EX / "palavras.json"), texto)
+        est = B.pelas_pausas(EX / "narracao.wav", texto)
+        self.assertEqual([w[0] for w in est], [w[0] for w in real])
+        self.assertTrue(all(a[1] <= b[1] + 1e-6 for a, b in zip(est, est[1:])))
+        erros = sorted(abs(a[1] - b[1]) for a, b in zip(real, est))
+        self.assertLess(erros[len(erros) // 2], 0.4)
+
+    def test_fala_emendada_nao_trava(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "tom.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=300:d=6", str(f)], check=True)
+            ws = B.pelas_pausas(f, "Primeira frase aqui. Segunda frase aqui.")
+        self.assertEqual(len(ws), 6); self.assertAlmostEqual(ws[-1][2], 6.0, delta=0.1)
+
+    def test_gravacao_baixa_e_numero_com_ponto(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "baixo.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(EX / "narracao.wav"), "-af", "volume=-40dB", "-c:a", "pcm_s24le", str(f)], check=True)
+            ws = B.pelas_pausas(f, (EX / "roteiro.txt").read_text(encoding="utf-8"))
+            pi = B.pelas_pausas(f, "O valor é 3.14 mesmo. Fim da conta.")
+        self.assertTrue(all(w[1] <= w[2] + 1e-6 for w in ws)); self.assertTrue(all(a[1] <= b[1] + 1e-6 for a, b in zip(ws, ws[1:])))
+        self.assertIn("3.14", [w[0] for w in pi])
+
     def test_objeto_entra_na_palavra(self):
         c = {"id": "c01", "ini": 10.0, "fala": "o azul bate", "palavras": [["o", 10, 10.2], ["azul", 10.5, 11], ["bate", 11, 12]]}
         self.assertEqual(B.tempo_de(c, "azul"), 0.5)
@@ -91,6 +116,9 @@ class Conferir(unittest.TestCase):
     def test_mudou(self):
         a = bytes(C.W * C.H * 3); b = bytearray(a); b[0:30] = b"\xff" * 30
         self.assertEqual(C.mudou(a, a), 0); self.assertEqual(C.mudou(a, bytes(b)), 10)
+
+    def test_rascunho_desliga_todo_texto(self):
+        self.assertIn("|| true {", M.PALCO.format(ns="x", mudo="true")); self.assertIn("|| false {", M.PALCO.format(ns="x", mudo="false"))
 
     @unittest.skipUnless(motor_pronto(), "sem o Bloodshot instalado")
     def test_tres_defeitos_plantados(self):

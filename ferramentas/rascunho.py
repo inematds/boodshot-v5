@@ -6,7 +6,7 @@
 Cria, por cena, um MP4 leve sem som e sem legenda e as imagens de começo, meio e fim. Cria também PEDIDOS.md,
 com um pedido por cena para colar no gerador que você já usa. O kit não chama nenhum serviço pago.
 """
-import argparse, copy, json, shutil, subprocess, tempfile
+import argparse, copy, json, re, shutil, subprocess, tempfile
 from pathlib import Path
 from comum import duracao, ler, nome_blood, no_motor, pare
 import montar as M
@@ -21,6 +21,7 @@ def main():
     out = Path(a.saida).resolve(); out.mkdir(parents=True, exist_ok=True)
     # Mesmo filme, com outro nome, sem som e sem legenda: texto queimado atrapalha o gerador.
     r = copy.deepcopy(d); r["nome"] = d["nome"] + "-rascunho"; r["legenda"] = False; r["narracao"] = ""
+    r["sem_texto"] = True                          # vale também para as cenas que você editou
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         for s in {o["svg"] for c in d["cenas"] for o in c["objetos"]}:
@@ -30,6 +31,9 @@ def main():
         for c in d["cenas"]:                       # leva junto as cenas que você editou
             f = base / "cenas" / f"cena_{c['id']}.blood"
             if M.editada(f):
+                solto = re.search(r"type_line|draw_text|animated_text|draw_masked_rise|draw_slot_roll", f.read_text(encoding="utf-8"))
+                if solto:
+                    pare(f"{f.name} escreve texto direto com {solto[0]}. Troque por linha(...), que o rascunho sabe desligar")
                 (tmp / "cenas" / f.name).write_text(f.read_text(encoding="utf-8").replace(velho, novo), encoding="utf-8")
         (tmp / "batidas.json").write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
         _, nome, _, _ = M.montar(tmp / "batidas.json")

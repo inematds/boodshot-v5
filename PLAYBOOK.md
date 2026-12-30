@@ -67,7 +67,7 @@ Use a skill video-sem-aparecer. O kit está em [pasta do kit]. A narração é n
 Me mostre a tabela de cenas antes de desenhar, e a folha de imagens antes do vídeo final.
 ```
 
-Se você ainda não tem a legenda com tempo, peça à IA para transcrever o áudio no seu computador ou exporte o `.srt` do seu editor.
+Se você ainda não tem a legenda com tempo, o kit estima os tempos com o áudio e o texto: `batidas.py --audio narracao.wav --texto roteiro.txt`. Mais preciso é exportar o `.srt` do seu editor.
 
 ## Passo 6. Conferir uma mudança (⚙️)
 
