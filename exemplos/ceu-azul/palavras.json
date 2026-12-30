@@ -1,0 +1,342 @@
+[
+ {
+  "word": "A",
+  "start": 0.0,
+  "end": 0.12
+ },
+ {
+  "word": "luz",
+  "start": 0.12,
+  "end": 0.28
+ },
+ {
+  "word": "do",
+  "start": 0.28,
+  "end": 0.42
+ },
+ {
+  "word": "sol",
+  "start": 0.42,
+  "end": 0.66
+ },
+ {
+  "word": "parece",
+  "start": 0.66,
+  "end": 0.88
+ },
+ {
+  "word": "branca,",
+  "start": 0.88,
+  "end": 1.5
+ },
+ {
+  "word": "mas",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "word": "ela",
+  "start": 1.84,
+  "end": 2.0
+ },
+ {
+  "word": "carrega",
+  "start": 2.0,
+  "end": 2.42
+ },
+ {
+  "word": "todas",
+  "start": 2.42,
+  "end": 2.66
+ },
+ {
+  "word": "as",
+  "start": 2.66,
+  "end": 2.88
+ },
+ {
+  "word": "cores",
+  "start": 2.88,
+  "end": 3.06
+ },
+ {
+  "word": "juntas.",
+  "start": 3.06,
+  "end": 3.62
+ },
+ {
+  "word": "Quando",
+  "start": 3.76,
+  "end": 4.2
+ },
+ {
+  "word": "essa",
+  "start": 4.2,
+  "end": 4.36
+ },
+ {
+  "word": "luz",
+  "start": 4.36,
+  "end": 4.62
+ },
+ {
+  "word": "entrou",
+  "start": 4.62,
+  "end": 4.92
+ },
+ {
+  "word": "no",
+  "start": 4.92,
+  "end": 5.0
+ },
+ {
+  "word": "ar,",
+  "start": 5.0,
+  "end": 5.2
+ },
+ {
+  "word": "ela",
+  "start": 5.32,
+  "end": 6.38
+ },
+ {
+  "word": "esbarra",
+  "start": 6.38,
+  "end": 6.84
+ },
+ {
+  "word": "em",
+  "start": 6.84,
+  "end": 6.88
+ },
+ {
+  "word": "moléculas",
+  "start": 6.88,
+  "end": 7.36
+ },
+ {
+  "word": "minúsculas.",
+  "start": 7.36,
+  "end": 7.96
+ },
+ {
+  "word": "O",
+  "start": 7.96,
+  "end": 8.16
+ },
+ {
+  "word": "vermelho",
+  "start": 8.16,
+  "end": 8.58
+ },
+ {
+  "word": "quase",
+  "start": 8.58,
+  "end": 8.74
+ },
+ {
+  "word": "passa",
+  "start": 8.74,
+  "end": 8.96
+ },
+ {
+  "word": "direto.",
+  "start": 8.96,
+  "end": 9.5
+ },
+ {
+  "word": "Já",
+  "start": 9.54,
+  "end": 9.9
+ },
+ {
+  "word": "o",
+  "start": 9.9,
+  "end": 9.98
+ },
+ {
+  "word": "azul",
+  "start": 9.98,
+  "end": 10.16
+ },
+ {
+  "word": "bate",
+  "start": 10.16,
+  "end": 10.4
+ },
+ {
+  "word": "e",
+  "start": 10.4,
+  "end": 10.62
+ },
+ {
+  "word": "se",
+  "start": 10.62,
+  "end": 10.7
+ },
+ {
+  "word": "espalha",
+  "start": 10.7,
+  "end": 11.06
+ },
+ {
+  "word": "para",
+  "start": 11.06,
+  "end": 11.18
+ },
+ {
+  "word": "todo",
+  "start": 11.18,
+  "end": 11.36
+ },
+ {
+  "word": "lado.",
+  "start": 11.36,
+  "end": 11.6
+ },
+ {
+  "word": "Por",
+  "start": 12.8,
+  "end": 13.24
+ },
+ {
+  "word": "isso,",
+  "start": 13.24,
+  "end": 13.6
+ },
+ {
+  "word": "para",
+  "start": 13.68,
+  "end": 13.9
+ },
+ {
+  "word": "onde",
+  "start": 13.9,
+  "end": 14.14
+ },
+ {
+  "word": "você",
+  "start": 14.14,
+  "end": 14.4
+ },
+ {
+  "word": "olha,",
+  "start": 14.4,
+  "end": 14.7
+ },
+ {
+  "word": "chega",
+  "start": 14.78,
+  "end": 15.02
+ },
+ {
+  "word": "azul.",
+  "start": 15.02,
+  "end": 15.24
+ },
+ {
+  "word": "E",
+  "start": 15.46,
+  "end": 15.7
+ },
+ {
+  "word": "no",
+  "start": 15.7,
+  "end": 15.78
+ },
+ {
+  "word": "fim",
+  "start": 15.78,
+  "end": 15.94
+ },
+ {
+  "word": "da",
+  "start": 15.94,
+  "end": 16.04
+ },
+ {
+  "word": "tarde,",
+  "start": 16.04,
+  "end": 16.44
+ },
+ {
+  "word": "a",
+  "start": 16.5,
+  "end": 16.6
+ },
+ {
+  "word": "luz",
+  "start": 16.6,
+  "end": 16.78
+ },
+ {
+  "word": "atravessa",
+  "start": 16.78,
+  "end": 17.24
+ },
+ {
+  "word": "muito",
+  "start": 17.24,
+  "end": 17.42
+ },
+ {
+  "word": "mais",
+  "start": 17.42,
+  "end": 17.66
+ },
+ {
+  "word": "ar.",
+  "start": 17.66,
+  "end": 17.86
+ },
+ {
+  "word": "O",
+  "start": 17.96,
+  "end": 18.14
+ },
+ {
+  "word": "azul",
+  "start": 18.14,
+  "end": 18.34
+ },
+ {
+  "word": "se",
+  "start": 18.34,
+  "end": 18.5
+ },
+ {
+  "word": "perde",
+  "start": 18.5,
+  "end": 18.72
+ },
+ {
+  "word": "no",
+  "start": 18.72,
+  "end": 18.88
+ },
+ {
+  "word": "caminho.",
+  "start": 18.88,
+  "end": 19.12
+ },
+ {
+  "word": "E",
+  "start": 19.88,
+  "end": 20.32
+ },
+ {
+  "word": "sobra",
+  "start": 20.32,
+  "end": 20.7
+ },
+ {
+  "word": "o",
+  "start": 20.7,
+  "end": 20.74
+ },
+ {
+  "word": "laranja.",
+  "start": 20.74,
+  "end": 21.18
+ }
+]

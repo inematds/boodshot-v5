@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120">
+<path d="M10 60 Q55.0 26.0 100.0 60 Q145.0 94.0 190.0 60 Q235.0 26.0 280.0 60 Q325.0 94.0 370.0 60 Q415.0 26.0 460.0 60" fill="none" stroke="#ff4d4d" stroke-width="20" stroke-linecap="round" opacity="0.22"/>
+<path d="M10 60 Q55.0 26.0 100.0 60 Q145.0 94.0 190.0 60 Q235.0 26.0 280.0 60 Q325.0 94.0 370.0 60 Q415.0 26.0 460.0 60" fill="none" stroke="#ff4d4d" stroke-width="9" stroke-linecap="round" opacity="1"/>
+<path d="M456 34 L506 60 L456 86 Z" fill="#ff4d4d" opacity="1"/>
+</svg>

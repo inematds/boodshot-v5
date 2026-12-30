@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320">
+<path d="M-20 320 L-20 130 Q480 -60 980 130 L980 320 Z" fill="#ff9d5c" opacity="0.35"/>
+<path d="M-20 320 L-20 176 Q480 6 980 176 L980 320 Z" fill="#7cc4ff" opacity="0.35"/>
+<path d="M-20 320 L-20 226 Q480 80 980 226 L980 320 Z" fill="#1f6f8b" opacity="1"/>
+<path d="M250 182 Q360 146 470 152 Q540 160 600 178 Q520 214 420 212 Q320 214 250 182 Z" fill="#3da66a" opacity="1"/>
+<path d="M700 212 Q780 196 860 232 L900 262 Q800 270 740 246 Z" fill="#3da66a" opacity="1"/>
+</svg>

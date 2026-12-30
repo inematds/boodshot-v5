@@ -1,0 +1,12 @@
+/// Gerado por montar.py. Pode editar: cena editada nunca é sobrescrita. selo=7620977170a1e0c4
+namespace bloodshot.ceu_azul
+
+/// c04: Por isso, para onde você olha, chega azul.
+/// `t` são os segundos dentro da cena, que dura 3.15 s.
+fn cena_c04(f: Filme, mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32) {
+    fundo(mut v, mut stage, cor(47u8, 143u8, 224u8), cor(169u8, 220u8, 255u8))
+    peca(f, mut v, mut stage, 12, 10, "nuvem", t, Peca { x: 640.0, y: 60.0, w: 230.0, h: 107.3333, entra: 0.0, de: 2u8, dx: -60.0, dy: 0.0, anda_de: 0.0, anda_ate: 3.1 })
+    peca(f, mut v, mut stage, 13, 11, "azul de todo lado", t, Peca { x: 20.0, y: 40.0, w: 920.0, h: 220.4167, entra: 2.2, de: 3u8 })
+    peca(f, mut v, mut stage, 14, 12, "colina", t, Peca { x: 0.0, y: 330.0, w: 960.0, h: 220.0, entra: 0.0, de: 6u8 })
+    peca(f, mut v, mut stage, 15, 13, "menina", t, Peca { x: 410.0, y: 215.0, w: 130.0, h: 208.0, entra: 0.2, de: 4u8 })
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 90">
+<path d="M0 0 L900 0 L900 15 L0 15 Z" fill="#ff4d4d" opacity="0.95"/>
+<path d="M0 15 L900 15 L900 30 L0 30 Z" fill="#ff9a3c" opacity="0.95"/>
+<path d="M0 30 L900 30 L900 45 L0 45 Z" fill="#ffe14d" opacity="0.95"/>
+<path d="M0 45 L900 45 L900 60 L0 60 Z" fill="#4fd66b" opacity="0.95"/>
+<path d="M0 60 L900 60 L900 75 L0 75 Z" fill="#3fa7ff" opacity="0.95"/>
+<path d="M0 75 L900 75 L900 90 L0 90 Z" fill="#8a5cff" opacity="0.95"/>
+</svg>

@@ -1,0 +1,102 @@
+---
+name: video-sem-aparecer
+description: Transforma uma narração em vídeo animado sem ninguém aparecer, com cada cena escrita em código no Bloodshot. Use quando a pessoa pedir "vídeo sem aparecer", "vídeo narrado animado", "canal sem rosto", "anima esta narração", "faz um vídeo explicativo no Bloodshot", ou quando ela quiser um rascunho em código antes de pagar um gerador de vídeo.
+---
+
+# Vídeo sem aparecer
+
+Você conduz, a pessoa aprova. Uma pergunta por vez, em linguagem simples. Nada é instalado, pago ou publicado sem o sim dela.
+A pasta do kit é a que contém `ferramentas/`. Guarde o caminho: `export KIT=/caminho/do/kit`.
+
+## 1. O que você precisa receber
+
+1. **A narração**, em áudio. O Bloodshot não fala: a voz é gravada pela pessoa ou feita em outro programa.
+2. **O roteiro** em `.txt`, se houver. Ele corrige o que a transcrição ouvir errado.
+3. **A legenda com tempo**: `.srt`, `.vtt` ou o `.json` do Whisper com tempo por palavra. O `.json` é melhor, porque o objeto entra na palavra exata.
+4. **O estilo**: três palavras e duas ou três cores. Não copie personagem, logotipo nem o traço de um canal conhecido.
+
+Motor: se `ferramentas/montar.py` disser que não achou o Bloodshot, peça o sim e rode `ferramentas/instalar.sh` (Linux, cerca de 2,5 GB).
+No Mac com chip Apple, siga a instalação oficial a partir do código e aponte a pasta com `export MOTOR=/caminho/do/bloodshot`.
+
+## 2. Mapa de batidas
+
+```bash
+mkdir meu-video && cd meu-video && mkdir arte
+python3 $KIT/ferramentas/batidas.py palavras.json --audio narracao.wav --texto roteiro.txt --nome meu-video
+```
+
+Isso cria `batidas.json`, com uma cena por ideia da fala. Preencha em cada cena:
+
+- `fundo`: duas cores, de cima para baixo;
+- `texto`: título curto, opcional (a legenda já sai sozinha);
+- `objetos`: do fundo para a frente. O último da lista fica por cima.
+
+```json
+{"nome": "foguete", "svg": "arte/foguete.svg", "x": 120, "y": 200, "w": 180,
+ "entra": "foguete", "de": "esquerda", "flutua": 5,
+ "anda": {"x": 400, "y": -80, "de": "foguete", "ate": 3.5}}
+```
+
+| Campo | O que é |
+|---|---|
+| `x`, `y`, `w` | lugar e largura, em pontos. A tela tem 960 x 540, em qualquer resolução |
+| `entra`, `sai` | segundos dentro da cena, ou a palavra da fala em que acontece |
+| `de` | `cresce`, `esquerda`, `direita`, `cima`, `baixo`, `aparece` ou `pronto` (já está lá quando a cena abre) |
+| `anda` | quanto o objeto caminha e quando. `"linear": true` para velocidade constante |
+| `gira`, `flutua`, `opaco` | graus por segundo, altura do balanço, transparência de 0 a 1 |
+
+Regras que evitam vídeo fraco:
+
+- Cada cena mostra o que a frase diz naquele instante. Se a imagem serviria para outra frase, troque.
+- De 3 a 6 objetos por cena. Um é o principal e ocupa pelo menos um quarto da tela.
+- Alguma coisa se mexe o tempo todo: um objeto andando, balançando ou entrando.
+- Chão, céu e mar usam `"de": "pronto"`. Objeto pousado no chão tem de encostar no chão.
+- Deixe livre a faixa de baixo, de y 460 a 510: é a legenda.
+
+Mostre a lista de cenas em uma tabela (tempo, fala, o que aparece) e espere o sim antes de desenhar.
+
+## 3. Desenhos
+
+Um SVG por objeto, em `arte/`, com `viewBox`. Use só `path`, `circle`, `ellipse`, `rect` e `polygon`, com cores lisas e opacidade.
+O Bloodshot não lê texto, degradê, filtro nem imagem dentro do SVG, e desenha os traços por cima dos preenchimentos do mesmo arquivo:
+se um preenchimento precisa cobrir um traço, separe em dois objetos. Volume se faz com duas ou três formas de tons próximos.
+
+## 4. Montar, olhar, conferir
+
+```bash
+python3 $KIT/ferramentas/batidas.py --conferir batidas.json
+python3 $KIT/ferramentas/montar.py batidas.json --render saida/video.mp4
+python3 $KIT/ferramentas/conferir.py batidas.json
+ffmpeg -y -i saida/video.mp4 -vf "fps=1/1.5,scale=640:-1,tile=4x4" -frames:v 1 saida/folha.jpg
+```
+
+1. `montar.py` tem de terminar em `CLEAN`.
+2. `conferir.py` gera cada imagem com e sem cada objeto. `SUMIU` é erro: conserte antes de mostrar.
+3. Abra a folha e olhe: objeto cortado, no ar, um em cima do outro, cena vazia.
+4. Mostre a folha à pessoa e pergunte o que ela mudaria. Repita até o sim.
+
+Mudou lugar, tamanho ou tempo: mude o mapa. Quer um movimento que o mapa não faz: edite `cenas/cena_cXX.blood`.
+A cena editada não é mais sobrescrita (`--refazer cXX` volta ao gerado). Antes de escrever Blood, leia na pasta do Bloodshot
+`skills/bloodshot/SKILL.md` e `skills/bloodshot/references/graphics.md`: a linguagem é nova e você não a conhece de memória.
+
+## 5. Se a pessoa for usar um gerador de vídeo pago
+
+Primeiro feche o vídeo em código. Depois:
+
+```bash
+python3 $KIT/ferramentas/rascunho.py batidas.json --saida rascunho --estilo "o estilo que a pessoa quer"
+```
+
+Sai um MP4 sem texto por cena, com as imagens de começo, meio e fim, e `PEDIDOS.md` com o texto para colar. O kit não chama serviço
+pago. Oriente a gerar uma cena só, olhar e depois decidir. O gerador pode mudar o que você travou: compare com o rascunho.
+
+## 6. Comparar duas versões
+
+`python3 $KIT/ferramentas/comparar.py a.mp4 b.mp4 --nomes "Antes" "Depois" --saida saida/lado.mp4`
+
+## Limites para dizer à pessoa
+
+- Blood e Bloodshot são muito novos e mudam sem aviso. O instalador fixa a versão que foi testada.
+- O estúdio não tem botão nem linha do tempo. Tudo passa pela conversa.
+- No Windows, o Bloodshot ainda é experimental.
+- O desenho sai no estilo recorte de papel. Para traço de anime ou rosto realista, use ilustração pronta ou um gerador.

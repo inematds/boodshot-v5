@@ -1,0 +1,708 @@
+{
+ "nome": "ceu-azul",
+ "narracao": "narracao.wav",
+ "fps": 30,
+ "legenda": true,
+ "cenas": [
+  {
+   "id": "c01",
+   "ini": 0.0,
+   "fim": 3.69,
+   "fala": "A luz do sol parece branca, mas ela carrega todas as cores juntas.",
+   "fundo": [
+    "#0b1233",
+    "#25407d"
+   ],
+   "deriva": 0,
+   "texto": "",
+   "objetos": [
+    {
+     "nome": "feixe branco",
+     "svg": "arte/feixe-branco.svg",
+     "x": 190,
+     "y": 232,
+     "w": 300,
+     "entra": 0,
+     "de": "esquerda"
+    },
+    {
+     "nome": "leque de cores",
+     "svg": "arte/leque-de-cores.svg",
+     "x": 520,
+     "y": 140,
+     "w": 400,
+     "entra": "carrega",
+     "de": "esquerda"
+    },
+    {
+     "nome": "sol",
+     "svg": "arte/sol.svg",
+     "x": 40,
+     "y": 150,
+     "w": 220,
+     "entra": 0,
+     "flutua": 5
+    },
+    {
+     "nome": "prisma",
+     "svg": "arte/prisma.svg",
+     "x": 410,
+     "y": 150,
+     "w": 220,
+     "entra": "parece"
+    }
+   ],
+   "palavras": [
+    [
+     "A",
+     0.0,
+     0.12
+    ],
+    [
+     "luz",
+     0.12,
+     0.28
+    ],
+    [
+     "do",
+     0.28,
+     0.42
+    ],
+    [
+     "sol",
+     0.42,
+     0.66
+    ],
+    [
+     "parece",
+     0.66,
+     0.88
+    ],
+    [
+     "branca,",
+     0.88,
+     1.5
+    ],
+    [
+     "mas",
+     1.52,
+     1.84
+    ],
+    [
+     "ela",
+     1.84,
+     2.0
+    ],
+    [
+     "carrega",
+     2.0,
+     2.42
+    ],
+    [
+     "todas",
+     2.42,
+     2.66
+    ],
+    [
+     "as",
+     2.66,
+     2.88
+    ],
+    [
+     "cores",
+     2.88,
+     3.06
+    ],
+    [
+     "juntas.",
+     3.06,
+     3.62
+    ]
+   ]
+  },
+  {
+   "id": "c02",
+   "ini": 3.69,
+   "fim": 7.96,
+   "fala": "Quando essa luz entra no ar, ela esbarra em moléculas minúsculas.",
+   "fundo": [
+    "#17336e",
+    "#3f86c9"
+   ],
+   "deriva": 0,
+   "texto": "",
+   "objetos": [
+    {
+     "nome": "feixe colorido",
+     "svg": "arte/feixe-colorido.svg",
+     "x": -420,
+     "y": 215,
+     "w": 900,
+     "entra": 0.05,
+     "de": "aparece",
+     "anda": {
+      "x": 560,
+      "de": 0.2,
+      "ate": 3.4
+     }
+    },
+    {
+     "nome": "moleculas",
+     "svg": "arte/moleculas.svg",
+     "x": 70,
+     "y": 20,
+     "w": 820,
+     "entra": "entra",
+     "flutua": 7
+    },
+    {
+     "nome": "sol",
+     "svg": "arte/sol.svg",
+     "x": -60,
+     "y": -60,
+     "w": 230,
+     "entra": 0,
+     "flutua": 4,
+     "de": "pronto"
+    }
+   ],
+   "palavras": [
+    [
+     "Quando",
+     3.76,
+     4.2
+    ],
+    [
+     "essa",
+     4.2,
+     4.36
+    ],
+    [
+     "luz",
+     4.36,
+     4.62
+    ],
+    [
+     "entra",
+     4.62,
+     4.92
+    ],
+    [
+     "no",
+     4.92,
+     5.0
+    ],
+    [
+     "ar,",
+     5.0,
+     5.2
+    ],
+    [
+     "ela",
+     5.32,
+     6.38
+    ],
+    [
+     "esbarra",
+     6.38,
+     6.84
+    ],
+    [
+     "em",
+     6.84,
+     6.88
+    ],
+    [
+     "moléculas",
+     6.88,
+     7.36
+    ],
+    [
+     "minúsculas.",
+     7.36,
+     7.96
+    ]
+   ]
+  },
+  {
+   "id": "c03",
+   "ini": 7.96,
+   "fim": 12.2,
+   "fala": "O vermelho quase passa direto. Já o azul bate e se espalha para todo lado.",
+   "fundo": [
+    "#14306b",
+    "#2f6fb5"
+   ],
+   "deriva": 0,
+   "texto": "",
+   "objetos": [
+    {
+     "nome": "onda vermelha",
+     "svg": "arte/onda-vermelha.svg",
+     "x": -420,
+     "y": 110,
+     "w": 420,
+     "entra": "vermelho",
+     "de": "aparece",
+     "anda": {
+      "x": 1300,
+      "de": "vermelho",
+      "ate": "espalha",
+      "linear": true
+     }
+    },
+    {
+     "nome": "onda azul",
+     "svg": "arte/onda-azul.svg",
+     "x": -60,
+     "y": 262,
+     "w": 300,
+     "entra": "azul",
+     "de": "esquerda",
+     "sai": "espalha",
+     "anda": {
+      "x": 170,
+      "de": "azul",
+      "ate": "espalha",
+      "linear": true
+     }
+    },
+    {
+     "nome": "azul espalhado",
+     "svg": "arte/azul-espalhado.svg",
+     "x": 400,
+     "y": 110,
+     "w": 380,
+     "entra": "espalha",
+     "gira": 6
+    },
+    {
+     "nome": "molecula",
+     "svg": "arte/molecula.svg",
+     "x": 510,
+     "y": 220,
+     "w": 160,
+     "entra": 0,
+     "flutua": 4,
+     "de": "pronto"
+    }
+   ],
+   "palavras": [
+    [
+     "O",
+     7.96,
+     8.16
+    ],
+    [
+     "vermelho",
+     8.16,
+     8.58
+    ],
+    [
+     "quase",
+     8.58,
+     8.74
+    ],
+    [
+     "passa",
+     8.74,
+     8.96
+    ],
+    [
+     "direto.",
+     8.96,
+     9.5
+    ],
+    [
+     "Já",
+     9.54,
+     9.9
+    ],
+    [
+     "o",
+     9.9,
+     9.98
+    ],
+    [
+     "azul",
+     9.98,
+     10.16
+    ],
+    [
+     "bate",
+     10.16,
+     10.4
+    ],
+    [
+     "e",
+     10.4,
+     10.62
+    ],
+    [
+     "se",
+     10.62,
+     10.7
+    ],
+    [
+     "espalha",
+     10.7,
+     11.06
+    ],
+    [
+     "para",
+     11.06,
+     11.18
+    ],
+    [
+     "todo",
+     11.18,
+     11.36
+    ],
+    [
+     "lado.",
+     11.36,
+     11.6
+    ]
+   ]
+  },
+  {
+   "id": "c04",
+   "ini": 12.2,
+   "fim": 15.35,
+   "fala": "Por isso, para onde você olha, chega azul.",
+   "fundo": [
+    "#2f8fe0",
+    "#a9dcff"
+   ],
+   "deriva": 0,
+   "texto": "",
+   "objetos": [
+    {
+     "nome": "nuvem",
+     "svg": "arte/nuvem.svg",
+     "x": 640,
+     "y": 60,
+     "w": 230,
+     "entra": 0,
+     "de": "direita",
+     "anda": {
+      "x": -60,
+      "de": 0,
+      "ate": 3.1
+     }
+    },
+    {
+     "nome": "azul de todo lado",
+     "svg": "arte/azul-de-todo-lado.svg",
+     "x": 20,
+     "y": 40,
+     "w": 920,
+     "entra": "olha",
+     "de": "cima"
+    },
+    {
+     "nome": "colina",
+     "svg": "arte/colina.svg",
+     "x": 0,
+     "y": 330,
+     "w": 960,
+     "entra": 0,
+     "de": "pronto"
+    },
+    {
+     "nome": "menina",
+     "svg": "arte/menina.svg",
+     "x": 410,
+     "y": 215,
+     "w": 130,
+     "entra": 0.2,
+     "de": "baixo"
+    }
+   ],
+   "palavras": [
+    [
+     "Por",
+     12.8,
+     13.24
+    ],
+    [
+     "isso,",
+     13.24,
+     13.6
+    ],
+    [
+     "para",
+     13.68,
+     13.9
+    ],
+    [
+     "onde",
+     13.9,
+     14.14
+    ],
+    [
+     "você",
+     14.14,
+     14.4
+    ],
+    [
+     "olha,",
+     14.4,
+     14.7
+    ],
+    [
+     "chega",
+     14.78,
+     15.02
+    ],
+    [
+     "azul.",
+     15.02,
+     15.24
+    ]
+   ]
+  },
+  {
+   "id": "c05",
+   "ini": 15.35,
+   "fim": 17.91,
+   "fala": "E no fim da tarde, a luz atravessa muito mais ar.",
+   "fundo": [
+    "#241a4d",
+    "#c65a4a"
+   ],
+   "deriva": 0,
+   "texto": "",
+   "objetos": [
+    {
+     "nome": "sol poente",
+     "svg": "arte/sol-poente.svg",
+     "x": 20,
+     "y": 150,
+     "w": 190,
+     "entra": 0,
+     "flutua": 4
+    },
+    {
+     "nome": "terra",
+     "svg": "arte/terra.svg",
+     "x": 0,
+     "y": 220,
+     "w": 960,
+     "entra": 0,
+     "de": "pronto"
+    },
+    {
+     "nome": "caminho longo",
+     "svg": "arte/caminho-longo.svg",
+     "x": 200,
+     "y": 320,
+     "w": 530,
+     "entra": "atravessa",
+     "de": "esquerda"
+    },
+    {
+     "nome": "menina",
+     "svg": "arte/menina.svg",
+     "x": 740,
+     "y": 311,
+     "w": 54,
+     "entra": 0.3,
+     "de": "baixo"
+    }
+   ],
+   "palavras": [
+    [
+     "E",
+     15.46,
+     15.7
+    ],
+    [
+     "no",
+     15.7,
+     15.78
+    ],
+    [
+     "fim",
+     15.78,
+     15.94
+    ],
+    [
+     "da",
+     15.94,
+     16.04
+    ],
+    [
+     "tarde,",
+     16.04,
+     16.44
+    ],
+    [
+     "a",
+     16.5,
+     16.6
+    ],
+    [
+     "luz",
+     16.6,
+     16.78
+    ],
+    [
+     "atravessa",
+     16.78,
+     17.24
+    ],
+    [
+     "muito",
+     17.24,
+     17.42
+    ],
+    [
+     "mais",
+     17.42,
+     17.66
+    ],
+    [
+     "ar.",
+     17.66,
+     17.86
+    ]
+   ]
+  },
+  {
+   "id": "c06",
+   "ini": 17.91,
+   "fim": 23.0,
+   "fala": "O azul se perde no caminho, e sobra o laranja.",
+   "fundo": [
+    "#3b1b56",
+    "#ff8a4a"
+   ],
+   "deriva": 0,
+   "texto": "",
+   "objetos": [
+    {
+     "nome": "sol poente",
+     "svg": "arte/sol-poente.svg",
+     "x": 330,
+     "y": 130,
+     "w": 300,
+     "entra": 0,
+     "anda": {
+      "y": 26,
+      "de": 0,
+      "ate": 5.0,
+      "linear": true
+     },
+     "de": "pronto"
+    },
+    {
+     "nome": "mar",
+     "svg": "arte/mar.svg",
+     "x": 0,
+     "y": 345,
+     "w": 960,
+     "entra": 0,
+     "de": "pronto"
+    },
+    {
+     "nome": "azul perdido",
+     "svg": "arte/azul-perdido.svg",
+     "x": 120,
+     "y": 70,
+     "w": 700,
+     "entra": "azul",
+     "de": "aparece",
+     "sai": "sobra",
+     "anda": {
+      "x": -60,
+      "y": -30,
+      "de": 0,
+      "ate": 2.4
+     }
+    },
+    {
+     "nome": "nuvem",
+     "svg": "arte/nuvem.svg",
+     "x": 90,
+     "y": 70,
+     "w": 200,
+     "entra": "sobra",
+     "de": "esquerda",
+     "opaco": 0.55,
+     "sai": null
+    },
+    {
+     "nome": "silhueta",
+     "svg": "arte/silhueta.svg",
+     "x": 0,
+     "y": 385,
+     "w": 960,
+     "entra": 0,
+     "de": "pronto"
+    },
+    {
+     "nome": "menina",
+     "svg": "arte/menina.svg",
+     "x": 196,
+     "y": 352,
+     "w": 58,
+     "entra": 0,
+     "de": "pronto"
+    }
+   ],
+   "palavras": [
+    [
+     "O",
+     17.96,
+     18.14
+    ],
+    [
+     "azul",
+     18.14,
+     18.34
+    ],
+    [
+     "se",
+     18.34,
+     18.5
+    ],
+    [
+     "perde",
+     18.5,
+     18.72
+    ],
+    [
+     "no",
+     18.72,
+     18.88
+    ],
+    [
+     "caminho,",
+     18.88,
+     19.12
+    ],
+    [
+     "e",
+     19.88,
+     20.32
+    ],
+    [
+     "sobra",
+     20.32,
+     20.7
+    ],
+    [
+     "o",
+     20.7,
+     20.74
+    ],
+    [
+     "laranja.",
+     20.74,
+     21.18
+    ]
+   ]
+  }
+ ]
+}
