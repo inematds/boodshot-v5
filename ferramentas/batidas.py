@@ -96,6 +96,8 @@ def pelas_pausas(audio, texto):
         comeca, acaba, pausas = 0.0, fim, []
     meio = [p for p in pausas if p[0] > comeca and p[1] < acaba]
     partes = [p for p in re.split(r"(?<=[.!?…])\s+", " ".join(texto.split())) if p]
+    if not any(c.isalnum() for c in texto):
+        pare("o roteiro está vazio; escreva nele o texto do que você falou")
     peso = lambda p: sum(1.0 if c.isalpha() else 2.0 if c in ",;:" else 0.4 for c in p)
     voz = lambda x, y: (y - x) - sum(max(0.0, min(y, q[1]) - max(x, q[0])) for q in meio)
     ritmo = voz(comeca, acaba) / sum(peso(p) for p in partes)

@@ -13,6 +13,7 @@ sys.path.insert(0, str(FERR))
 import batidas as B
 import montar as M
 import conferir as C
+import rascunho as R
 
 
 def motor_pronto():
@@ -63,6 +64,17 @@ class Batidas(unittest.TestCase):
             pi = B.pelas_pausas(f, "O valor é 3.14 mesmo. Fim da conta.")
         self.assertTrue(all(w[1] <= w[2] + 1e-6 for w in ws)); self.assertTrue(all(a[1] <= b[1] + 1e-6 for a, b in zip(ws, ws[1:])))
         self.assertIn("3.14", [w[0] for w in pi])
+
+    def test_roteiro_vazio_explica_o_que_fazer(self):
+        for vazio in ("", " \n ", "..."):
+            with self.assertRaises(SystemExit):
+                B.pelas_pausas(EX / "narracao.wav", vazio)
+
+    def test_texto_direto_barra_so_chamada_de_verdade(self):
+        self.assertEqual(R.texto_direto("    stage.type_line(v, 1.0)\n"), "type_line")
+        self.assertIsNone(R.texto_direto("    // usar linha no lugar de type_line(x)\n    /* draw_text(\n) */\n    linha(f, \"type_line(\")\n"))
+        for c in sorted((EX / "cenas").glob("*.blood")):
+            self.assertIsNone(R.texto_direto(c.read_text(encoding="utf-8")), c.name)
 
     def test_objeto_entra_na_palavra(self):
         c = {"id": "c01", "ini": 10.0, "fala": "o azul bate", "palavras": [["o", 10, 10.2], ["azul", 10.5, 11], ["bate", 11, 12]]}

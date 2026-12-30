@@ -12,6 +12,13 @@ from comum import duracao, ler, nome_blood, no_motor, pare
 import montar as M
 
 
+def texto_direto(codigo):
+    """Nome da chamada que escreve na tela sem passar por linha(...), ou None. Comentário e texto entre aspas não contam."""
+    limpo = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/', " ", codigo, flags=re.S)
+    m = re.search(r"\b(type_line|draw_text\w*|animated_text\w*|draw_masked_rise|draw_slot_roll)\s*\(", limpo)
+    return m[1] if m else None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mapa"); ap.add_argument("--saida", default="rascunho")
@@ -31,9 +38,9 @@ def main():
         for c in d["cenas"]:                       # leva junto as cenas que você editou
             f = base / "cenas" / f"cena_{c['id']}.blood"
             if M.editada(f):
-                solto = re.search(r"type_line|draw_text|animated_text|draw_masked_rise|draw_slot_roll", f.read_text(encoding="utf-8"))
+                solto = texto_direto(f.read_text(encoding="utf-8"))
                 if solto:
-                    pare(f"{f.name} escreve texto direto com {solto[0]}. Troque por linha(...), que o rascunho sabe desligar")
+                    pare(f"{f.name} escreve texto direto com {solto}. Troque por linha(...), que o rascunho sabe desligar")
                 (tmp / "cenas" / f.name).write_text(f.read_text(encoding="utf-8").replace(velho, novo), encoding="utf-8")
         (tmp / "batidas.json").write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
         _, nome, _, _ = M.montar(tmp / "batidas.json")
